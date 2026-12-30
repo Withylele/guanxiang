@@ -1,0 +1,18 @@
+{
+  "gate": "gate2-motion",
+  "episode": "ep02-xun",
+  "content_sha": "42383716975040ec",
+  "generated_at": "2026-12-31T00:49:53.438973",
+  "source": "261231观象系列-第02集-巽为风-宋瓷网格.mp4",
+  "sample_fps": 2.0,
+  "frames_sampled": 399,
+  "thresh_mean_abs_diff": 0.0004,
+  "max_static_s": 2.5,
+  "diff_min": 4.6e-05,
+  "diff_p50": 0.000738,
+  "diff_max": 0.254998,
+  "static_frames": 17,
+  "longest_static_s": 0.5,
+  "violations": [],
+  "passed": true
+}

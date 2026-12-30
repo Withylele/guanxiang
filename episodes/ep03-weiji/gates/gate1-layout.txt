@@ -1,0 +1,2 @@
+gate1-layout  PASS
+scenes=11 boxes=112 text_boxes=77 pairs=532 violations=0

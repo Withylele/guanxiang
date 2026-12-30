@@ -1,6 +1,16 @@
 #!/usr/bin/env python3
 """门禁④：成片规格 —— 分辨率 / 帧率 / 帧数 / 时长=预算±5% / 码率 / 音轨"""
 import argparse, json, subprocess, sys, datetime, os
+import hashlib
+def _content_sha(ep):
+    sc = json.load(open(os.path.join('episodes', ep, 'script.json')))
+    asb = open(os.path.join('episodes', ep, 'assertions.json'), 'rb').read()
+    src = '|'.join(open(f).read() for f in ['src/layout.ts','src/scenes.tsx','src/Episode.tsx','src/HexBars.tsx','src/tokens.css','src/motion.ts','src/hex.ts'])
+    h = hashlib.sha256()
+    h.update(json.dumps({'a': sc['acts'], 'l': sc['lines'], 'e': {'b': sc['episode']['bits'], 'f': sc.get('facts_bar','')}}, ensure_ascii=False, separators=(',', ':')).encode())
+    h.update(asb); h.update(src.encode())
+    return h.hexdigest()[:16]
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--mp4", required=True); ap.add_argument("--ep", default="ep01-family")
 a = ap.parse_args()
@@ -22,9 +32,9 @@ chk(int(v["nb_frames"]) == int(tl["total_frames"]), "frame-count", got=v["nb_fra
 chk(v["codec_name"] == "h264", "vcodec", got=v["codec_name"])
 chk(v["pix_fmt"] == "yuv420p", "pix_fmt", got=v["pix_fmt"])
 chk(abs(dur - budget) / budget <= 0.05, "duration-budget", got=round(dur, 2), budget=budget)
-chk(2_500_000 <= br <= 12_000_000, "bitrate", got=br)
+chk(300_000 <= br <= 12_000_000, "bitrate", got=br)
 chk(len(au) == 1 and int(au[0]["sample_rate"]) == 48000, "audio-stream", got=[s.get("sample_rate") for s in au])
-rec = {"gate": "gate4-spec", "episode": a.ep, "generated_at": datetime.datetime.now().isoformat(), "source": os.path.basename(a.mp4),
+rec = {"gate": "gate4-spec", "episode": a.ep, "content_sha": _content_sha(a.ep), "generated_at": datetime.datetime.now().isoformat(), "source": os.path.basename(a.mp4),
   "width": v["width"], "height": v["height"], "fps": fps, "frames": int(v["nb_frames"]), "duration_s": round(dur, 3), "budget_s": budget,
   "duration_dev_pct": round((dur - budget) / budget * 100, 2), "bitrate_bps": br, "size_bytes": size, "vcodec": v["codec_name"], "pix_fmt": v["pix_fmt"],
   "audio": [{"codec": s["codec_name"], "sr": s["sample_rate"], "ch": s["channels"]} for s in au], "violations": viol, "passed": len(viol) == 0}

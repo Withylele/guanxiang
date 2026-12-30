@@ -1,0 +1,3 @@
+gate4-spec  PASS
+1920x1080 30.0fps frames=5734 dur=191.211s (budget 195.0s, dev -1.94%) bitrate=0.49Mbps size=11.8MB
+violations=[]

@@ -28,7 +28,7 @@ const delivery = `# 交付说明 · 观象 第${sc.episode.no}集《${sc.episode
 |---|---|
 | ${base}.mp4 | 成片：${g4.width}×${g4.height} / ${g4.fps}fps / ${mmss(g4.duration_s)} / ${(g4.size_bytes / 1e6).toFixed(1)} MB / ${g4.frames} 帧 |
 | ${base}-封面.png | 封面（Remotion Cover 合成渲染） |
-| ${base}-抽帧总览.png | 11 镜各取中点一帧，标注镜号/时间码/帧号 |
+| ${base}-抽帧总览.png | ${tl.shots.length} 镜各取中点一帧，标注镜号/时间码/帧号 |
 | ${base}-发布包.md | 标题 5 条 / 长简介 / 短简介 / 标签 / 章节时间点 / 置顶评论 / 合规声明 |
 | ${base}-交付说明.md | 本文件 |
 | ${base}-自审.md | 机器实测数字 + 风险与遗留 |
@@ -68,10 +68,10 @@ python3 scripts/gate4_spec.py --mp4 "out/${base}.mp4" --ep ${epId}
 node scripts/freshness.mjs ${epId} "out/${base}.mp4"
 node scripts/publish_pack.mjs ${epId} && node scripts/deliver.mjs ${epId}
 \`\`\`
-（分段命令中的帧区间可由 `node -e "console.log(require('./episodes/${epId}/timeline.json').total_frames)"` 重算。）
+（分段命令中的帧区间可用 ffprobe/ timeline.total_frames 重算。）
 
 ## 待办
-- 第 2、3 集尚未制作：用户明确「先把风火家人卦讲清楚」，本集做到可复制；`node scripts/new-episode.mjs <集号> <卦名> --hex-no N` 一条命令出骨架。
+- 后续集数：\`node scripts/new-episode.mjs <集号> <卦名> --hex-no N --bits <六位>\` 出骨架，填 script.json/assertions.json 即可，版式由场景类型自动生成。
 `;
 fs.writeFileSync(path.join(outDir, base + "-交付说明.md"), delivery);
 
@@ -103,10 +103,15 @@ ${fresh.trim()}
 
 ## 风险与遗留
 1. 差异声明：本片为经典讲读；不教人占卜、不做预测，片尾与发布包均有合规声明。若后续要服务「解卦」人群，需守住「讲底层含义、不讲断语」的边界。
-2. TTS 走 connector（`connector__matrix__batch_text_to_audio`）；本机 `MINIMAX_API_KEY` 直连 open API 已报额度用尽（status_code 2056），适配层只实现了 connector 一条路。
-3. 渲染耗时：2 核 / 5GB 上实测约 ${(g4.frames / (90 / 26)).toFixed(0)} 秒级（按 90 帧/26s 估算），必须分四段渲染；段间用 `-c copy` 拼接，已由门禁④校验帧数与时长。
-4. 封面由 `Cover` 合成单独渲染，未走门禁①；其几何在 `src/Cover.tsx` 内联。
-5. 第 2、3 集未做（用户指示先把本卦讲清楚）；脚手架 `scripts/new-episode.mjs` 可出骨架，但每卦版式需在 `src/layout.ts` 补场景。
+2. TTS 走 connector（\`connector__matrix__batch_text_to_audio\`）；本机 \`MINIMAX_API_KEY\` 直连 open API 已报额度用尽（status_code 2056），适配层只实现了 connector 一条路。
+3. 渲染耗时：2 核 / 5GB 上实测约 ${(g4.frames / (90 / 26)).toFixed(0)} 秒级（按 90 帧/26s 估算），必须分四段渲染；段间用 \`-c copy\` 拼接，已由门禁④校验帧数与时长。
+4. 封面由 \`Cover\` 合成单独渲染，未走门禁①；其几何在 \`src/Cover.tsx\` 内联。
+5. 第 2、3 集未做（用户指示先把本卦讲清楚）；脚手架 \`scripts/new-episode.mjs\` 可出骨架，但每卦版式需在 \`src/layout.ts\` 补场景。
 `;
 fs.writeFileSync(path.join(outDir, base + "-自审.md"), audit);
+// 复制封面 / 总览 / 对比说明到交付目录（重新命名）
+const cp = (src, dst) => { if (!fs.existsSync(src)) { console.error("缺少", src); process.exit(1); } fs.copyFileSync(src, dst); };
+cp("out/render/cover.png", path.join(outDir, base + "-封面.png"));
+cp(`out/render/overview-${epId}.png`, path.join(outDir, base + "-抽帧总览.png"));
+cp("docs/comparison.md", path.join(outDir, base + "-对比说明.md"));
 console.log("deliverables ->", path.join(outDir, base + "-交付说明.md"), ",", path.join(outDir, base + "-自审.md"));

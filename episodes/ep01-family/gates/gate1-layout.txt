@@ -1,3 +1,2 @@
-gate1-layout  PASS  
-scenes=11 boxes=101 text_boxes=66 pairs=393
-violations=0
+gate1-layout  PASS
+scenes=11 boxes=110 text_boxes=76 pairs=518 violations=0

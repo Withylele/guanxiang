@@ -2,6 +2,16 @@
 """门禁③：音频 —— 响度 / 削波 / 画音同步 / 句内停顿只在标点处"""
 import argparse, json, re, subprocess, sys, datetime, os
 import numpy as np
+import hashlib
+def _content_sha(ep):
+    sc = json.load(open(os.path.join('episodes', ep, 'script.json')))
+    asb = open(os.path.join('episodes', ep, 'assertions.json'), 'rb').read()
+    src = '|'.join(open(f).read() for f in ['src/layout.ts','src/scenes.tsx','src/Episode.tsx','src/HexBars.tsx','src/tokens.css','src/motion.ts','src/hex.ts'])
+    h = hashlib.sha256()
+    h.update(json.dumps({'a': sc['acts'], 'l': sc['lines'], 'e': {'b': sc['episode']['bits'], 'f': sc.get('facts_bar','')}}, ensure_ascii=False, separators=(',', ':')).encode())
+    h.update(asb); h.update(src.encode())
+    return h.hexdigest()[:16]
+
 
 SR = 48000
 def load(f, mono=True):
@@ -93,7 +103,7 @@ if over: viol.append({"type": "internal-pause-not-at-punct", "lines": over})
 bad_end = [l["id"] for l in tl["lines"] if l["text"].strip()[-1] not in "。！？；：—…"]
 if bad_end: viol.append({"type": "line-end-punct", "lines": bad_end})
 
-rec = {"gate": "gate3-audio", "episode": a.ep, "generated_at": datetime.datetime.now().isoformat(), "source": wav, "mp4": a.mp4,
+rec = {"gate": "gate3-audio", "episode": a.ep, "content_sha": _content_sha(a.ep), "generated_at": datetime.datetime.now().isoformat(), "source": wav, "mp4": a.mp4,
   "integrated_lufs": I, "lra": LRA, "true_peak_dbfs": TP, "sample_peak": round(peak, 4), "clipping_samples": clip,
   "max_av_dev_s": round(max_dev, 3), "mp4_audio_lag_s": mp4_lag, "sync_per_line": sync, "internal_pause_check": internal,
   "rules": {"lufs": "-16 ±1 LUFS", "true_peak": "<= -1.0 dBFS", "av_sync": "起音/收音相对时间轴偏差 <= 0.10s", "mp4_lag": "<= 0.05s", "internal_pause": "句内 >=0.22s 静音次数 <= 句内标点数", "line_end": "每句以句末标点收尾（停顿只由句末触发）"},

@@ -1,0 +1,439 @@
+{
+  "gate": "gate3-audio",
+  "episode": "ep02-xun",
+  "content_sha": "42383716975040ec",
+  "generated_at": "2026-12-31T00:50:01.958275",
+  "source": "public/audio/ep02-xun.wav",
+  "mp4": "out/261231观象系列-第02集-巽为风-宋瓷网格.mp4",
+  "integrated_lufs": -16.6,
+  "lra": 3.0,
+  "true_peak_dbfs": -4.5,
+  "sample_peak": 0.5955,
+  "clipping_samples": 0,
+  "max_av_dev_s": 0.029,
+  "mp4_audio_lag_s": 0.045,
+  "sync_per_line": [
+    {
+      "line": "L01",
+      "dev_start_s": -0.005,
+      "dev_end_s": 0.003
+    },
+    {
+      "line": "L02",
+      "dev_start_s": -0.017,
+      "dev_end_s": 0.003
+    },
+    {
+      "line": "L36",
+      "dev_start_s": -0.017,
+      "dev_end_s": 0.019
+    },
+    {
+      "line": "L03",
+      "dev_start_s": 0.004,
+      "dev_end_s": 0.006
+    },
+    {
+      "line": "L04",
+      "dev_start_s": -0.029,
+      "dev_end_s": 0.003
+    },
+    {
+      "line": "L05",
+      "dev_start_s": -0.007,
+      "dev_end_s": 0.001
+    },
+    {
+      "line": "L37",
+      "dev_start_s": -0.009,
+      "dev_end_s": 0.019
+    },
+    {
+      "line": "L06",
+      "dev_start_s": -0.001,
+      "dev_end_s": 0.041
+    },
+    {
+      "line": "L07",
+      "dev_start_s": 0.001,
+      "dev_end_s": 0.012
+    },
+    {
+      "line": "L08",
+      "dev_start_s": -0.008,
+      "dev_end_s": 0.001
+    },
+    {
+      "line": "L09",
+      "dev_start_s": -0.004,
+      "dev_end_s": 0.0
+    },
+    {
+      "line": "L10",
+      "dev_start_s": -0.005,
+      "dev_end_s": -0.0
+    },
+    {
+      "line": "L38",
+      "dev_start_s": -0.015,
+      "dev_end_s": -0.001
+    },
+    {
+      "line": "L11",
+      "dev_start_s": -0.001,
+      "dev_end_s": 0.008
+    },
+    {
+      "line": "L12",
+      "dev_start_s": 0.003,
+      "dev_end_s": -0.001
+    },
+    {
+      "line": "L13",
+      "dev_start_s": -0.001,
+      "dev_end_s": 0.0
+    },
+    {
+      "line": "L14",
+      "dev_start_s": 0.0,
+      "dev_end_s": -0.001
+    },
+    {
+      "line": "L15",
+      "dev_start_s": -0.001,
+      "dev_end_s": 0.01
+    },
+    {
+      "line": "L16",
+      "dev_start_s": -0.005,
+      "dev_end_s": 0.031
+    },
+    {
+      "line": "L17",
+      "dev_start_s": -0.014,
+      "dev_end_s": 0.004
+    },
+    {
+      "line": "L39",
+      "dev_start_s": -0.006,
+      "dev_end_s": 0.001
+    },
+    {
+      "line": "L18",
+      "dev_start_s": -0.004,
+      "dev_end_s": 0.0
+    },
+    {
+      "line": "L19",
+      "dev_start_s": 0.0,
+      "dev_end_s": 0.018
+    },
+    {
+      "line": "L20",
+      "dev_start_s": -0.012,
+      "dev_end_s": 0.003
+    },
+    {
+      "line": "L21",
+      "dev_start_s": -0.002,
+      "dev_end_s": 0.018
+    },
+    {
+      "line": "L22",
+      "dev_start_s": -0.017,
+      "dev_end_s": 0.008
+    },
+    {
+      "line": "L23",
+      "dev_start_s": 0.003,
+      "dev_end_s": 0.034
+    },
+    {
+      "line": "L24",
+      "dev_start_s": -0.001,
+      "dev_end_s": -0.001
+    },
+    {
+      "line": "L25",
+      "dev_start_s": -0.001,
+      "dev_end_s": -0.006
+    },
+    {
+      "line": "L26",
+      "dev_start_s": -0.001,
+      "dev_end_s": 0.006
+    },
+    {
+      "line": "L27",
+      "dev_start_s": -0.004,
+      "dev_end_s": 0.002
+    },
+    {
+      "line": "L28",
+      "dev_start_s": -0.003,
+      "dev_end_s": 0.011
+    },
+    {
+      "line": "L29",
+      "dev_start_s": -0.014,
+      "dev_end_s": 0.005
+    },
+    {
+      "line": "L30",
+      "dev_start_s": -0.015,
+      "dev_end_s": 0.005
+    },
+    {
+      "line": "L40",
+      "dev_start_s": -0.02,
+      "dev_end_s": 0.03
+    },
+    {
+      "line": "L31",
+      "dev_start_s": -0.01,
+      "dev_end_s": 0.005
+    },
+    {
+      "line": "L32",
+      "dev_start_s": -0.015,
+      "dev_end_s": 0.01
+    },
+    {
+      "line": "L33",
+      "dev_start_s": -0.005,
+      "dev_end_s": 0.005
+    },
+    {
+      "line": "L34",
+      "dev_start_s": 0.0,
+      "dev_end_s": 0.012
+    },
+    {
+      "line": "L35",
+      "dev_start_s": -0.023,
+      "dev_end_s": -0.001
+    },
+    {
+      "line": "L41",
+      "dev_start_s": -0.016,
+      "dev_end_s": 0.11
+    }
+  ],
+  "internal_pause_check": [
+    {
+      "line": "L01",
+      "internal_silences": 0,
+      "puncts": 3
+    },
+    {
+      "line": "L02",
+      "internal_silences": 2,
+      "puncts": 4
+    },
+    {
+      "line": "L36",
+      "internal_silences": 1,
+      "puncts": 5
+    },
+    {
+      "line": "L03",
+      "internal_silences": 1,
+      "puncts": 4
+    },
+    {
+      "line": "L04",
+      "internal_silences": 1,
+      "puncts": 2
+    },
+    {
+      "line": "L05",
+      "internal_silences": 3,
+      "puncts": 3
+    },
+    {
+      "line": "L37",
+      "internal_silences": 1,
+      "puncts": 3
+    },
+    {
+      "line": "L06",
+      "internal_silences": 1,
+      "puncts": 4
+    },
+    {
+      "line": "L07",
+      "internal_silences": 2,
+      "puncts": 5
+    },
+    {
+      "line": "L08",
+      "internal_silences": 2,
+      "puncts": 4
+    },
+    {
+      "line": "L09",
+      "internal_silences": 2,
+      "puncts": 3
+    },
+    {
+      "line": "L10",
+      "internal_silences": 4,
+      "puncts": 6
+    },
+    {
+      "line": "L38",
+      "internal_silences": 1,
+      "puncts": 5
+    },
+    {
+      "line": "L11",
+      "internal_silences": 2,
+      "puncts": 5
+    },
+    {
+      "line": "L12",
+      "internal_silences": 2,
+      "puncts": 4
+    },
+    {
+      "line": "L13",
+      "internal_silences": 1,
+      "puncts": 2
+    },
+    {
+      "line": "L14",
+      "internal_silences": 3,
+      "puncts": 5
+    },
+    {
+      "line": "L15",
+      "internal_silences": 0,
+      "puncts": 5
+    },
+    {
+      "line": "L16",
+      "internal_silences": 1,
+      "puncts": 3
+    },
+    {
+      "line": "L17",
+      "internal_silences": 2,
+      "puncts": 5
+    },
+    {
+      "line": "L39",
+      "internal_silences": 1,
+      "puncts": 4
+    },
+    {
+      "line": "L18",
+      "internal_silences": 5,
+      "puncts": 8
+    },
+    {
+      "line": "L19",
+      "internal_silences": 3,
+      "puncts": 4
+    },
+    {
+      "line": "L20",
+      "internal_silences": 1,
+      "puncts": 4
+    },
+    {
+      "line": "L21",
+      "internal_silences": 3,
+      "puncts": 6
+    },
+    {
+      "line": "L22",
+      "internal_silences": 1,
+      "puncts": 2
+    },
+    {
+      "line": "L23",
+      "internal_silences": 0,
+      "puncts": 2
+    },
+    {
+      "line": "L24",
+      "internal_silences": 1,
+      "puncts": 3
+    },
+    {
+      "line": "L25",
+      "internal_silences": 2,
+      "puncts": 3
+    },
+    {
+      "line": "L26",
+      "internal_silences": 0,
+      "puncts": 3
+    },
+    {
+      "line": "L27",
+      "internal_silences": 0,
+      "puncts": 3
+    },
+    {
+      "line": "L28",
+      "internal_silences": 2,
+      "puncts": 4
+    },
+    {
+      "line": "L29",
+      "internal_silences": 1,
+      "puncts": 5
+    },
+    {
+      "line": "L30",
+      "internal_silences": 1,
+      "puncts": 4
+    },
+    {
+      "line": "L40",
+      "internal_silences": 2,
+      "puncts": 4
+    },
+    {
+      "line": "L31",
+      "internal_silences": 1,
+      "puncts": 5
+    },
+    {
+      "line": "L32",
+      "internal_silences": 1,
+      "puncts": 4
+    },
+    {
+      "line": "L33",
+      "internal_silences": 1,
+      "puncts": 2
+    },
+    {
+      "line": "L34",
+      "internal_silences": 0,
+      "puncts": 3
+    },
+    {
+      "line": "L35",
+      "internal_silences": 2,
+      "puncts": 3
+    },
+    {
+      "line": "L41",
+      "internal_silences": 3,
+      "puncts": 5
+    }
+  ],
+  "rules": {
+    "lufs": "-16 ±1 LUFS",
+    "true_peak": "<= -1.0 dBFS",
+    "av_sync": "起音/收音相对时间轴偏差 <= 0.10s",
+    "mp4_lag": "<= 0.05s",
+    "internal_pause": "句内 >=0.22s 静音次数 <= 句内标点数",
+    "line_end": "每句以句末标点收尾（停顿只由句末触发）"
+  },
+  "violations": [],
+  "passed": true
+}

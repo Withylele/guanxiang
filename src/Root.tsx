@@ -27,7 +27,7 @@ export const RemotionRoot: React.FC = () => (
       height={1080}
       fps={30}
       durationInFrames={1}
-      defaultProps={{ epId: first, ...R[first].script.episode }}
+      defaultProps={{ epId: first, ...R[first].script.episode, bits: R[first].script.episode.bits }}
     />
   </>
 );

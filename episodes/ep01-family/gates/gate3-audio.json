@@ -1,248 +1,264 @@
 {
   "gate": "gate3-audio",
   "episode": "ep01-family",
-  "generated_at": "2026-12-30T23:22:35.355309",
+  "content_sha": "67f36553a0ef44ba",
+  "generated_at": "2026-12-31T00:49:35.247438",
   "source": "public/audio/ep01-family.wav",
-  "mp4": null,
+  "mp4": "out/261231观象系列-第01集-风火家人-宋瓷网格.mp4",
   "integrated_lufs": -16.7,
   "lra": 3.1,
   "true_peak_dbfs": -4.5,
-  "sample_peak": 0.5952,
+  "sample_peak": 0.5956,
   "clipping_samples": 0,
-  "max_av_dev_s": 0.022,
-  "mp4_audio_lag_s": null,
+  "max_av_dev_s": 0.058,
+  "mp4_audio_lag_s": 0.045,
   "sync_per_line": [
     {
       "line": "L01",
-      "dev_start_s": 0.0,
-      "dev_end_s": 0.001
+      "dev_start_s": -0.005,
+      "dev_end_s": 0.04
     },
     {
       "line": "L02",
-      "dev_start_s": 0.001,
+      "dev_start_s": 0.0,
       "dev_end_s": 0.01
-    },
-    {
-      "line": "L03",
-      "dev_start_s": 0.0,
-      "dev_end_s": 0.0
-    },
-    {
-      "line": "L04",
-      "dev_start_s": 0.0,
-      "dev_end_s": -0.003
-    },
-    {
-      "line": "L05",
-      "dev_start_s": 0.002,
-      "dev_end_s": 0.001
-    },
-    {
-      "line": "L06",
-      "dev_start_s": -0.009,
-      "dev_end_s": 0.002
-    },
-    {
-      "line": "L07",
-      "dev_start_s": -0.003,
-      "dev_end_s": 0.008
-    },
-    {
-      "line": "L08",
-      "dev_start_s": -0.002,
-      "dev_end_s": 0.058
-    },
-    {
-      "line": "L09",
-      "dev_start_s": -0.007,
-      "dev_end_s": 0.003
-    },
-    {
-      "line": "L10",
-      "dev_start_s": -0.017,
-      "dev_end_s": 0.008
-    },
-    {
-      "line": "L11",
-      "dev_start_s": -0.022,
-      "dev_end_s": 0.003
-    },
-    {
-      "line": "L12",
-      "dev_start_s": -0.002,
-      "dev_end_s": 0.007
-    },
-    {
-      "line": "L13",
-      "dev_start_s": -0.013,
-      "dev_end_s": 0.02
-    },
-    {
-      "line": "L14",
-      "dev_start_s": 0.0,
-      "dev_end_s": -0.006
-    },
-    {
-      "line": "L15",
-      "dev_start_s": -0.001,
-      "dev_end_s": 0.002
-    },
-    {
-      "line": "L16",
-      "dev_start_s": 0.002,
-      "dev_end_s": 0.004
-    },
-    {
-      "line": "L17",
-      "dev_start_s": -0.016,
-      "dev_end_s": 0.003
-    },
-    {
-      "line": "L18",
-      "dev_start_s": 0.003,
-      "dev_end_s": 0.001
-    },
-    {
-      "line": "L19",
-      "dev_start_s": 0.001,
-      "dev_end_s": 0.01
-    },
-    {
-      "line": "L20",
-      "dev_start_s": -0.005,
-      "dev_end_s": 0.049
-    },
-    {
-      "line": "L21",
-      "dev_start_s": -0.001,
-      "dev_end_s": 0.016
-    },
-    {
-      "line": "L22",
-      "dev_start_s": 0.001,
-      "dev_end_s": 0.026
-    },
-    {
-      "line": "L23",
-      "dev_start_s": 0.001,
-      "dev_end_s": -0.002
-    },
-    {
-      "line": "L24",
-      "dev_start_s": -0.002,
-      "dev_end_s": -0.006
-    },
-    {
-      "line": "L25",
-      "dev_start_s": -0.016,
-      "dev_end_s": -0.003
-    },
-    {
-      "line": "L26",
-      "dev_start_s": -0.003,
-      "dev_end_s": 0.002
-    },
-    {
-      "line": "L27",
-      "dev_start_s": 0.002,
-      "dev_end_s": 0.032
-    },
-    {
-      "line": "L28",
-      "dev_start_s": 0.002,
-      "dev_end_s": 0.01
-    },
-    {
-      "line": "L29",
-      "dev_start_s": 0.0,
-      "dev_end_s": 0.002
-    },
-    {
-      "line": "L30",
-      "dev_start_s": 0.002,
-      "dev_end_s": 0.005
-    },
-    {
-      "line": "L31",
-      "dev_start_s": 0.0,
-      "dev_end_s": 0.005
-    },
-    {
-      "line": "L32",
-      "dev_start_s": -0.01,
-      "dev_end_s": 0.0
-    },
-    {
-      "line": "L33",
-      "dev_start_s": -0.005,
-      "dev_end_s": 0.007
-    },
-    {
-      "line": "L34",
-      "dev_start_s": 0.002,
-      "dev_end_s": 0.019
     },
     {
       "line": "L35",
-      "dev_start_s": -0.011,
-      "dev_end_s": 0.002
+      "dev_start_s": 0.005,
+      "dev_end_s": 0.033
+    },
+    {
+      "line": "L03",
+      "dev_start_s": -0.012,
+      "dev_end_s": 0.011
+    },
+    {
+      "line": "L04",
+      "dev_start_s": -0.009,
+      "dev_end_s": 0.012
     },
     {
       "line": "L36",
       "dev_start_s": 0.002,
-      "dev_end_s": 0.0
+      "dev_end_s": 0.012
+    },
+    {
+      "line": "L05",
+      "dev_start_s": -0.008,
+      "dev_end_s": 0.002
+    },
+    {
+      "line": "L06",
+      "dev_start_s": -0.003,
+      "dev_end_s": 0.007
+    },
+    {
+      "line": "L07",
+      "dev_start_s": -0.003,
+      "dev_end_s": 0.022
+    },
+    {
+      "line": "L08",
+      "dev_start_s": -0.003,
+      "dev_end_s": 0.047
     },
     {
       "line": "L37",
-      "dev_start_s": -0.015,
+      "dev_start_s": -0.058,
+      "dev_end_s": 0.0
+    },
+    {
+      "line": "L09",
+      "dev_start_s": -0.005,
+      "dev_end_s": 0.003
+    },
+    {
+      "line": "L10",
+      "dev_start_s": -0.002,
+      "dev_end_s": 0.06
+    },
+    {
+      "line": "L11",
+      "dev_start_s": 0.0,
       "dev_end_s": 0.002
     },
     {
       "line": "L38",
       "dev_start_s": -0.008,
+      "dev_end_s": -0.003
+    },
+    {
+      "line": "L12",
+      "dev_start_s": -0.003,
+      "dev_end_s": 0.005
+    },
+    {
+      "line": "L13",
+      "dev_start_s": -0.015,
+      "dev_end_s": 0.009
+    },
+    {
+      "line": "L14",
+      "dev_start_s": -0.001,
+      "dev_end_s": 0.004
+    },
+    {
+      "line": "L15",
+      "dev_start_s": -0.001,
       "dev_end_s": 0.01
     },
     {
-      "line": "L39",
+      "line": "L16",
       "dev_start_s": 0.0,
+      "dev_end_s": 0.06
+    },
+    {
+      "line": "L17",
+      "dev_start_s": -0.005,
+      "dev_end_s": 0.015
+    },
+    {
+      "line": "L18",
+      "dev_start_s": -0.005,
+      "dev_end_s": 0.01
+    },
+    {
+      "line": "L19",
+      "dev_start_s": 0.0,
+      "dev_end_s": 0.001
+    },
+    {
+      "line": "L20",
+      "dev_start_s": 0.001,
       "dev_end_s": 0.013
+    },
+    {
+      "line": "L21",
+      "dev_start_s": -0.007,
+      "dev_end_s": 0.001
+    },
+    {
+      "line": "L22",
+      "dev_start_s": -0.014,
+      "dev_end_s": -0.003
+    },
+    {
+      "line": "L39",
+      "dev_start_s": 0.002,
+      "dev_end_s": 0.004
+    },
+    {
+      "line": "L23",
+      "dev_start_s": -0.006,
+      "dev_end_s": 0.018
+    },
+    {
+      "line": "L24",
+      "dev_start_s": 0.003,
+      "dev_end_s": 0.013
+    },
+    {
+      "line": "L25",
+      "dev_start_s": -0.002,
+      "dev_end_s": 0.001
+    },
+    {
+      "line": "L26",
+      "dev_start_s": -0.004,
+      "dev_end_s": 0.006
+    },
+    {
+      "line": "L27",
+      "dev_start_s": -0.024,
+      "dev_end_s": 0.004
+    },
+    {
+      "line": "L28",
+      "dev_start_s": -0.001,
+      "dev_end_s": 0.001
+    },
+    {
+      "line": "L29",
+      "dev_start_s": -0.004,
+      "dev_end_s": 0.006
+    },
+    {
+      "line": "L40",
+      "dev_start_s": -0.004,
+      "dev_end_s": -0.0
+    },
+    {
+      "line": "L30",
+      "dev_start_s": -0.01,
+      "dev_end_s": 0.01
+    },
+    {
+      "line": "L31",
+      "dev_start_s": -0.015,
+      "dev_end_s": -0.001
+    },
+    {
+      "line": "L32",
+      "dev_start_s": -0.016,
+      "dev_end_s": 0.005
+    },
+    {
+      "line": "L33",
+      "dev_start_s": -0.005,
+      "dev_end_s": 0.023
+    },
+    {
+      "line": "L34",
+      "dev_start_s": 0.003,
+      "dev_end_s": 0.008
     }
   ],
   "internal_pause_check": [
     {
       "line": "L01",
-      "internal_silences": 1,
-      "puncts": 5
+      "internal_silences": 2,
+      "puncts": 4
     },
     {
       "line": "L02",
+      "internal_silences": 1,
+      "puncts": 4
+    },
+    {
+      "line": "L35",
       "internal_silences": 0,
-      "puncts": 2
+      "puncts": 3
     },
     {
       "line": "L03",
-      "internal_silences": 2,
+      "internal_silences": 0,
       "puncts": 6
     },
     {
       "line": "L04",
-      "internal_silences": 0,
-      "puncts": 2
+      "internal_silences": 3,
+      "puncts": 4
+    },
+    {
+      "line": "L36",
+      "internal_silences": 1,
+      "puncts": 4
     },
     {
       "line": "L05",
-      "internal_silences": 2,
+      "internal_silences": 1,
       "puncts": 4
     },
     {
       "line": "L06",
-      "internal_silences": 2,
-      "puncts": 4
+      "internal_silences": 0,
+      "puncts": 3
     },
     {
       "line": "L07",
       "internal_silences": 1,
-      "puncts": 2
+      "puncts": 5
     },
     {
       "line": "L08",
@@ -250,64 +266,74 @@
       "puncts": 5
     },
     {
+      "line": "L37",
+      "internal_silences": 1,
+      "puncts": 3
+    },
+    {
       "line": "L09",
-      "internal_silences": 4,
-      "puncts": 5
+      "internal_silences": 0,
+      "puncts": 3
     },
     {
       "line": "L10",
+      "internal_silences": 3,
+      "puncts": 6
+    },
+    {
+      "line": "L11",
       "internal_silences": 2,
       "puncts": 4
     },
     {
-      "line": "L11",
-      "internal_silences": 1,
-      "puncts": 3
-    },
-    {
-      "line": "L12",
-      "internal_silences": 3,
-      "puncts": 5
-    },
-    {
-      "line": "L13",
-      "internal_silences": 4,
-      "puncts": 6
-    },
-    {
-      "line": "L14",
-      "internal_silences": 1,
-      "puncts": 3
-    },
-    {
-      "line": "L15",
-      "internal_silences": 3,
-      "puncts": 4
-    },
-    {
-      "line": "L16",
-      "internal_silences": 3,
-      "puncts": 6
-    },
-    {
-      "line": "L17",
-      "internal_silences": 1,
-      "puncts": 2
-    },
-    {
-      "line": "L18",
+      "line": "L38",
       "internal_silences": 0,
       "puncts": 2
     },
     {
-      "line": "L19",
-      "internal_silences": 3,
+      "line": "L12",
+      "internal_silences": 4,
+      "puncts": 7
+    },
+    {
+      "line": "L13",
+      "internal_silences": 0,
+      "puncts": 2
+    },
+    {
+      "line": "L14",
+      "internal_silences": 0,
+      "puncts": 2
+    },
+    {
+      "line": "L15",
+      "internal_silences": 2,
+      "puncts": 7
+    },
+    {
+      "line": "L16",
+      "internal_silences": 1,
+      "puncts": 3
+    },
+    {
+      "line": "L17",
+      "internal_silences": 0,
+      "puncts": 2
+    },
+    {
+      "line": "L18",
+      "internal_silences": 4,
       "puncts": 5
     },
     {
-      "line": "L20",
-      "internal_silences": 2,
+      "line": "L19",
+      "internal_silences": 0,
       "puncts": 4
+    },
+    {
+      "line": "L20",
+      "internal_silences": 4,
+      "puncts": 5
     },
     {
       "line": "L21",
@@ -316,8 +342,13 @@
     },
     {
       "line": "L22",
-      "internal_silences": 3,
-      "puncts": 5
+      "internal_silences": 2,
+      "puncts": 6
+    },
+    {
+      "line": "L39",
+      "internal_silences": 1,
+      "puncts": 3
     },
     {
       "line": "L23",
@@ -327,81 +358,61 @@
     {
       "line": "L24",
       "internal_silences": 1,
-      "puncts": 5
+      "puncts": 4
     },
     {
       "line": "L25",
-      "internal_silences": 0,
-      "puncts": 3
+      "internal_silences": 2,
+      "puncts": 4
     },
     {
       "line": "L26",
       "internal_silences": 2,
-      "puncts": 6
+      "puncts": 4
     },
     {
       "line": "L27",
-      "internal_silences": 0,
+      "internal_silences": 1,
       "puncts": 4
     },
     {
       "line": "L28",
-      "internal_silences": 1,
+      "internal_silences": 0,
       "puncts": 4
     },
     {
       "line": "L29",
       "internal_silences": 1,
+      "puncts": 4
+    },
+    {
+      "line": "L40",
+      "internal_silences": 0,
       "puncts": 3
     },
     {
       "line": "L30",
       "internal_silences": 1,
-      "puncts": 4
+      "puncts": 5
     },
     {
       "line": "L31",
       "internal_silences": 1,
-      "puncts": 4
+      "puncts": 2
     },
     {
       "line": "L32",
       "internal_silences": 0,
-      "puncts": 4
-    },
-    {
-      "line": "L33",
-      "internal_silences": 1,
-      "puncts": 4
-    },
-    {
-      "line": "L34",
-      "internal_silences": 4,
-      "puncts": 8
-    },
-    {
-      "line": "L35",
-      "internal_silences": 2,
-      "puncts": 5
-    },
-    {
-      "line": "L36",
-      "internal_silences": 4,
-      "puncts": 5
-    },
-    {
-      "line": "L37",
-      "internal_silences": 1,
       "puncts": 2
     },
     {
-      "line": "L38",
-      "internal_silences": 2,
+      "line": "L33",
+      "internal_silences": 0,
       "puncts": 3
     },
     {
-      "line": "L39",
-      "internal_silences": 0,
+      "line": "L34",
+      "internal_silences": 1,
       "puncts": 4
     }
   ],

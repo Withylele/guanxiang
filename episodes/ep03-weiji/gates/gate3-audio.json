@@ -1,0 +1,439 @@
+{
+  "gate": "gate3-audio",
+  "episode": "ep03-weiji",
+  "content_sha": "ed7375c55c6d2dbf",
+  "generated_at": "2026-12-31T01:05:29.891153",
+  "source": "public/audio/ep03-weiji.wav",
+  "mp4": "out/261231观象系列-第03集-火水未济-宋瓷网格.mp4",
+  "integrated_lufs": -16.7,
+  "lra": 2.8,
+  "true_peak_dbfs": -4.5,
+  "sample_peak": 0.5959,
+  "clipping_samples": 0,
+  "max_av_dev_s": 0.028,
+  "mp4_audio_lag_s": 0.045,
+  "sync_per_line": [
+    {
+      "line": "L01",
+      "dev_start_s": -0.005,
+      "dev_end_s": 0.007
+    },
+    {
+      "line": "L02",
+      "dev_start_s": -0.003,
+      "dev_end_s": -0.001
+    },
+    {
+      "line": "L35",
+      "dev_start_s": -0.001,
+      "dev_end_s": 0.019
+    },
+    {
+      "line": "L03",
+      "dev_start_s": -0.001,
+      "dev_end_s": 0.012
+    },
+    {
+      "line": "L04",
+      "dev_start_s": -0.003,
+      "dev_end_s": 0.008
+    },
+    {
+      "line": "L05",
+      "dev_start_s": -0.002,
+      "dev_end_s": 0.057
+    },
+    {
+      "line": "L06",
+      "dev_start_s": -0.028,
+      "dev_end_s": 0.047
+    },
+    {
+      "line": "L36",
+      "dev_start_s": -0.018,
+      "dev_end_s": 0.004
+    },
+    {
+      "line": "L07",
+      "dev_start_s": -0.006,
+      "dev_end_s": 0.006
+    },
+    {
+      "line": "L08",
+      "dev_start_s": 0.001,
+      "dev_end_s": 0.06
+    },
+    {
+      "line": "L09",
+      "dev_start_s": -0.005,
+      "dev_end_s": 0.0
+    },
+    {
+      "line": "L40",
+      "dev_start_s": -0.01,
+      "dev_end_s": 0.019
+    },
+    {
+      "line": "L10",
+      "dev_start_s": -0.011,
+      "dev_end_s": -0.004
+    },
+    {
+      "line": "L11",
+      "dev_start_s": -0.004,
+      "dev_end_s": 0.006
+    },
+    {
+      "line": "L12",
+      "dev_start_s": 0.001,
+      "dev_end_s": 0.003
+    },
+    {
+      "line": "L37",
+      "dev_start_s": -0.002,
+      "dev_end_s": 0.015
+    },
+    {
+      "line": "L13",
+      "dev_start_s": 0.0,
+      "dev_end_s": 0.0
+    },
+    {
+      "line": "L14",
+      "dev_start_s": -0.005,
+      "dev_end_s": 0.035
+    },
+    {
+      "line": "L15",
+      "dev_start_s": -0.005,
+      "dev_end_s": 0.018
+    },
+    {
+      "line": "L16",
+      "dev_start_s": 0.003,
+      "dev_end_s": 0.008
+    },
+    {
+      "line": "L17",
+      "dev_start_s": -0.002,
+      "dev_end_s": -0.003
+    },
+    {
+      "line": "L18",
+      "dev_start_s": -0.003,
+      "dev_end_s": 0.004
+    },
+    {
+      "line": "L19",
+      "dev_start_s": -0.006,
+      "dev_end_s": -0.003
+    },
+    {
+      "line": "L38",
+      "dev_start_s": 0.002,
+      "dev_end_s": 0.018
+    },
+    {
+      "line": "L20",
+      "dev_start_s": -0.007,
+      "dev_end_s": 0.007
+    },
+    {
+      "line": "L21",
+      "dev_start_s": -0.013,
+      "dev_end_s": 0.002
+    },
+    {
+      "line": "L22",
+      "dev_start_s": -0.003,
+      "dev_end_s": 0.058
+    },
+    {
+      "line": "L23",
+      "dev_start_s": 0.003,
+      "dev_end_s": 0.008
+    },
+    {
+      "line": "L24",
+      "dev_start_s": -0.007,
+      "dev_end_s": 0.005
+    },
+    {
+      "line": "L25",
+      "dev_start_s": 0.0,
+      "dev_end_s": 0.048
+    },
+    {
+      "line": "L26",
+      "dev_start_s": -0.002,
+      "dev_end_s": 0.0
+    },
+    {
+      "line": "L27",
+      "dev_start_s": -0.005,
+      "dev_end_s": 0.019
+    },
+    {
+      "line": "L28",
+      "dev_start_s": -0.006,
+      "dev_end_s": 0.004
+    },
+    {
+      "line": "L39",
+      "dev_start_s": -0.001,
+      "dev_end_s": 0.002
+    },
+    {
+      "line": "L29",
+      "dev_start_s": -0.003,
+      "dev_end_s": 0.007
+    },
+    {
+      "line": "L30",
+      "dev_start_s": 0.002,
+      "dev_end_s": -0.007
+    },
+    {
+      "line": "L31",
+      "dev_start_s": -0.002,
+      "dev_end_s": -0.002
+    },
+    {
+      "line": "L32",
+      "dev_start_s": -0.012,
+      "dev_end_s": 0.008
+    },
+    {
+      "line": "L33",
+      "dev_start_s": 0.003,
+      "dev_end_s": 0.009
+    },
+    {
+      "line": "L41",
+      "dev_start_s": -0.001,
+      "dev_end_s": 0.009
+    },
+    {
+      "line": "L34",
+      "dev_start_s": -0.001,
+      "dev_end_s": 0.009
+    }
+  ],
+  "internal_pause_check": [
+    {
+      "line": "L01",
+      "internal_silences": 2,
+      "puncts": 3
+    },
+    {
+      "line": "L02",
+      "internal_silences": 2,
+      "puncts": 4
+    },
+    {
+      "line": "L35",
+      "internal_silences": 1,
+      "puncts": 2
+    },
+    {
+      "line": "L03",
+      "internal_silences": 3,
+      "puncts": 4
+    },
+    {
+      "line": "L04",
+      "internal_silences": 2,
+      "puncts": 3
+    },
+    {
+      "line": "L05",
+      "internal_silences": 1,
+      "puncts": 4
+    },
+    {
+      "line": "L06",
+      "internal_silences": 1,
+      "puncts": 5
+    },
+    {
+      "line": "L36",
+      "internal_silences": 1,
+      "puncts": 3
+    },
+    {
+      "line": "L07",
+      "internal_silences": 1,
+      "puncts": 3
+    },
+    {
+      "line": "L08",
+      "internal_silences": 2,
+      "puncts": 3
+    },
+    {
+      "line": "L09",
+      "internal_silences": 3,
+      "puncts": 5
+    },
+    {
+      "line": "L40",
+      "internal_silences": 1,
+      "puncts": 4
+    },
+    {
+      "line": "L10",
+      "internal_silences": 1,
+      "puncts": 3
+    },
+    {
+      "line": "L11",
+      "internal_silences": 3,
+      "puncts": 5
+    },
+    {
+      "line": "L12",
+      "internal_silences": 3,
+      "puncts": 6
+    },
+    {
+      "line": "L37",
+      "internal_silences": 1,
+      "puncts": 3
+    },
+    {
+      "line": "L13",
+      "internal_silences": 2,
+      "puncts": 5
+    },
+    {
+      "line": "L14",
+      "internal_silences": 3,
+      "puncts": 7
+    },
+    {
+      "line": "L15",
+      "internal_silences": 3,
+      "puncts": 4
+    },
+    {
+      "line": "L16",
+      "internal_silences": 3,
+      "puncts": 5
+    },
+    {
+      "line": "L17",
+      "internal_silences": 2,
+      "puncts": 5
+    },
+    {
+      "line": "L18",
+      "internal_silences": 0,
+      "puncts": 3
+    },
+    {
+      "line": "L19",
+      "internal_silences": 2,
+      "puncts": 6
+    },
+    {
+      "line": "L38",
+      "internal_silences": 1,
+      "puncts": 2
+    },
+    {
+      "line": "L20",
+      "internal_silences": 2,
+      "puncts": 5
+    },
+    {
+      "line": "L21",
+      "internal_silences": 2,
+      "puncts": 5
+    },
+    {
+      "line": "L22",
+      "internal_silences": 0,
+      "puncts": 2
+    },
+    {
+      "line": "L23",
+      "internal_silences": 2,
+      "puncts": 4
+    },
+    {
+      "line": "L24",
+      "internal_silences": 0,
+      "puncts": 4
+    },
+    {
+      "line": "L25",
+      "internal_silences": 2,
+      "puncts": 3
+    },
+    {
+      "line": "L26",
+      "internal_silences": 0,
+      "puncts": 3
+    },
+    {
+      "line": "L27",
+      "internal_silences": 3,
+      "puncts": 4
+    },
+    {
+      "line": "L28",
+      "internal_silences": 0,
+      "puncts": 3
+    },
+    {
+      "line": "L39",
+      "internal_silences": 0,
+      "puncts": 2
+    },
+    {
+      "line": "L29",
+      "internal_silences": 1,
+      "puncts": 4
+    },
+    {
+      "line": "L30",
+      "internal_silences": 1,
+      "puncts": 3
+    },
+    {
+      "line": "L31",
+      "internal_silences": 0,
+      "puncts": 3
+    },
+    {
+      "line": "L32",
+      "internal_silences": 0,
+      "puncts": 3
+    },
+    {
+      "line": "L33",
+      "internal_silences": 1,
+      "puncts": 2
+    },
+    {
+      "line": "L41",
+      "internal_silences": 0,
+      "puncts": 2
+    },
+    {
+      "line": "L34",
+      "internal_silences": 0,
+      "puncts": 2
+    }
+  ],
+  "rules": {
+    "lufs": "-16 ±1 LUFS",
+    "true_peak": "<= -1.0 dBFS",
+    "av_sync": "起音/收音相对时间轴偏差 <= 0.10s",
+    "mp4_lag": "<= 0.05s",
+    "internal_pause": "句内 >=0.22s 静音次数 <= 句内标点数",
+    "line_end": "每句以句末标点收尾（停顿只由句末触发）"
+  },
+  "violations": [],
+  "passed": true
+}

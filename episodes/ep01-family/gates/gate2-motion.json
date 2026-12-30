@@ -1,0 +1,18 @@
+{
+  "gate": "gate2-motion",
+  "episode": "ep01-family",
+  "content_sha": "67f36553a0ef44ba",
+  "generated_at": "2026-12-31T00:49:26.904134",
+  "source": "261231观象系列-第01集-风火家人-宋瓷网格.mp4",
+  "sample_fps": 2.0,
+  "frames_sampled": 387,
+  "thresh_mean_abs_diff": 0.0004,
+  "max_static_s": 2.5,
+  "diff_min": 0.000122,
+  "diff_p50": 0.000732,
+  "diff_max": 0.225126,
+  "static_frames": 12,
+  "longest_static_s": 0.5,
+  "violations": [],
+  "passed": true
+}

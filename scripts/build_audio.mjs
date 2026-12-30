@@ -149,4 +149,5 @@ const timeline = {
   tts: { voice_id: script.voice.voice_id, voice_name: script.voice.voice_name, speed: script.voice.speed },
 };
 fs.writeFileSync(path.join(epDir, "timeline.json"), JSON.stringify(timeline, null, 2));
+execFileSync("python3", ["scripts/rms_env.py", epId], { stdio: "inherit" });
 console.log("timeline total_s=", totalS, "frames=", timeline.total_frames);

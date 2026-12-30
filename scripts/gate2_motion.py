@@ -2,6 +2,16 @@
 """门禁②：画面不"死" —— 2fps 采样，相邻帧平均像素差 < thresh 视为静态帧，最长连续静态段 <= max_static 秒"""
 import argparse, json, subprocess, sys, datetime, os
 import numpy as np
+import hashlib
+def _content_sha(ep):
+    sc = json.load(open(os.path.join('episodes', ep, 'script.json')))
+    asb = open(os.path.join('episodes', ep, 'assertions.json'), 'rb').read()
+    src = '|'.join(open(f).read() for f in ['src/layout.ts','src/scenes.tsx','src/Episode.tsx','src/HexBars.tsx','src/tokens.css','src/motion.ts','src/hex.ts'])
+    h = hashlib.sha256()
+    h.update(json.dumps({'a': sc['acts'], 'l': sc['lines'], 'e': {'b': sc['episode']['bits'], 'f': sc.get('facts_bar','')}}, ensure_ascii=False, separators=(',', ':')).encode())
+    h.update(asb); h.update(src.encode())
+    return h.hexdigest()[:16]
+
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--mp4", required=True)
@@ -30,7 +40,7 @@ runs_sorted = sorted(runs, key=lambda r: -r[1])
 longest = runs_sorted[0][1] / a.fps if runs_sorted else 0.0
 viol = [{"start_s": round(start / a.fps, 2), "dur_s": round(l / a.fps, 2)} for start, l in runs_sorted if l / a.fps > a.max_static]
 rec = {
-  "gate": "gate2-motion", "episode": a.ep, "generated_at": datetime.datetime.now().isoformat(),
+  "gate": "gate2-motion", "episode": a.ep, "content_sha": _content_sha(a.ep), "generated_at": datetime.datetime.now().isoformat(),
   "source": os.path.basename(a.mp4), "sample_fps": a.fps, "frames_sampled": n,
   "thresh_mean_abs_diff": thr, "max_static_s": a.max_static,
   "diff_min": round(min(diffs), 6), "diff_p50": round(float(np.percentile(diffs, 50)), 6), "diff_max": round(max(diffs), 6),

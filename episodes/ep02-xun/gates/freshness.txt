@@ -1,0 +1,10 @@
+freshness  PASS
+内容哈希 gate1 == 当前 (42383716975040ec): OK
+gate2-motion.json 哈希一致: OK
+gate2-motion.json 晚于成片: OK
+gate3-audio.json 哈希一致: OK
+gate3-audio.json 晚于成片: OK
+gate4-spec.json 哈希一致: OK
+gate4-spec.json 晚于成片: OK
+成片存在: OK
+gate1 晚于源文件或内容哈希一致: OK

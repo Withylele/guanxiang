@@ -19,3 +19,7 @@ filmwright（Withylele/filmwright）是上一代做法：Python + Playwright 逐
 2. **可复制**：版式是数据（layout.ts 的 Box）+ 组件，不是每集手写 canvas 坐标；脚手架直接生成骨架。
 3. **风格割裂**：浅色冷调宋瓷 vs 暖调宣纸水墨；横排信息卡 vs 竖排书法留白；这既是硬约束，也对应题材——卦象是结构信息，适合网格与数据化呈现（卦画就是 6-bit）。
 4. **风险可控**：不依赖浏览器截帧脚本，门禁①甚至不需要浏览器，节省 2 核机器上的时间。
+
+
+## 批量验证（2026-12-31）
+第 02 集《巽为风》、第 03 集《火水未济》在**未改一行组件代码**的前提下完成：只写 `script.json` + `assertions.json`，跑同一条链路（build_audio → gate1 → stills → 4 段渲染 → gate2/3/4 → freshness → publish/deliver）。三集门禁全部 PASS，门禁记录以 `content_sha` 绑定内容。

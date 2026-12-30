@@ -1,140 +1,92 @@
-// 所有场景的几何唯一定义：Episode 组件与 gate1 共用（gate1 只在 Node 里跑这个文件）
+// 场景几何（v2：按场景类型生成，组件与 gate1 共用；text 由各集数据注入）
+import { byBits, flip, yaoLabel } from "./hex";
 export type Kind = "panel" | "text" | "decor" | "chip";
 export type Box = { id: string; x: number; y: number; w: number; h: number; kind: Kind; parent?: string; text?: string; font?: number; lh?: number; maxLines?: number };
 export const W = 1920, H = 1080, FPS = 30;
-export const SAFE = { x: 96, y: 104, w: 1728, h: 840 };          // 场景内容安全区 96..1824 / 104..944
+export const SAFE = { x: 96, y: 104, w: 1728, h: 840 };
 export const TOPBAR = { x: 96, y: 40, w: 1728, h: 48 };
 export const PROGRESS = { x: 96, y: 100, w: 1728, h: 3 };
 export const SUBCAP = { x: 96, y: 952, w: 1728, h: 76 };
 
-export const S: Record<string, Box[]> = {
-  s01: [
-    { id: "q1", x: 96, y: 210, w: 1180, h: 240, kind: "text", text: "桃之夭夭，其叶蓁蓁。", font: 74, lh: 1.3, maxLines: 1 },
-    { id: "q2", x: 96, y: 500, w: 1180, h: 240, kind: "text", text: "之子于归，宜其家人。", font: 74, lh: 1.3, maxLines: 1 },
-    { id: "side", x: 1332, y: 196, w: 492, h: 556, kind: "panel" },
-    { id: "sideTitle", x: 1368, y: 226, w: 420, h: 44, kind: "text", parent: "side", text: "《诗经 · 周南 · 桃夭》", font: 26, maxLines: 1 },
-    { id: "sideL1", x: 1368, y: 330, w: 420, h: 56, kind: "text", parent: "side", text: "一章　宜其室家", font: 36, maxLines: 1 },
-    { id: "sideL2", x: 1368, y: 420, w: 420, h: 56, kind: "text", parent: "side", text: "二章　宜其家室", font: 36, maxLines: 1 },
-    { id: "sideL3", x: 1368, y: 510, w: 420, h: 56, kind: "text", parent: "side", text: "三章　宜其家人", font: 36, maxLines: 1 },
-    { id: "sideTag", x: 1368, y: 640, w: 420, h: 44, kind: "text", parent: "side", text: "逐章收紧：室家 → 家室 → 家人", font: 24, maxLines: 1 },
-  ],
-  s02: [
-    { id: "hex", x: 120, y: 160, w: 520, h: 470, kind: "panel" },
-    { id: "hexName", x: 150, y: 186, w: 460, h: 40, kind: "text", parent: "hex", text: "家人 ䷤ · 第37卦", font: 26, maxLines: 1 },
-    { id: "guaci", x: 700, y: 160, w: 1124, h: 210, kind: "panel" },
-    { id: "guaciText", x: 740, y: 200, w: 1044, h: 100, kind: "text", parent: "guaci", text: "家人：利女贞。", font: 68, maxLines: 1 },
-    { id: "guaciTag", x: 740, y: 310, w: 400, h: 40, kind: "text", parent: "guaci", text: "卦辞 · 三个字", font: 24, maxLines: 1 },
-    { id: "flow1", x: 700, y: 430, w: 320, h: 170, kind: "panel" },
-    { id: "flow1t", x: 730, y: 462, w: 260, h: 60, kind: "text", parent: "flow1", text: "内卦 · 离", font: 40, maxLines: 1 },
-    { id: "flow1s", x: 730, y: 536, w: 260, h: 40, kind: "text", parent: "flow1", text: "火 / 中女", font: 26, maxLines: 1 },
-    { id: "arrow", x: 1028, y: 480, w: 94, h: 60, kind: "decor" },
-    { id: "flow2", x: 1134, y: 430, w: 320, h: 170, kind: "panel" },
-    { id: "flow2t", x: 1164, y: 462, w: 260, h: 60, kind: "text", parent: "flow2", text: "外卦 · 巽", font: 40, maxLines: 1 },
-    { id: "flow2s", x: 1164, y: 536, w: 260, h: 40, kind: "text", parent: "flow2", text: "风 / 长女", font: 26, maxLines: 1 },
-    { id: "xiang", x: 700, y: 660, w: 1124, h: 180, kind: "panel" },
-    { id: "xiangText", x: 740, y: 700, w: 1044, h: 90, kind: "text", parent: "xiang", text: "象曰：风自火出，家人。", font: 52, maxLines: 1 },
-    { id: "xiangTag", x: 1134, y: 604, w: 420, h: 36, kind: "text", text: "火在内，风在外", font: 26, maxLines: 1 },
-  ],
-  s03: [
-    { id: "t1", x: 96, y: 150, w: 1728, h: 110, kind: "text", text: "女正位乎内，男正位乎外。", font: 66, maxLines: 1 },
-    { id: "t2", x: 96, y: 274, w: 1728, h: 70, kind: "text", text: "男女正，天地之大义也。—— 《彖传》", font: 36, maxLines: 1 },
-    { id: "p1", x: 200, y: 400, w: 640, h: 230, kind: "panel" },
-    { id: "p1t", x: 236, y: 432, w: 568, h: 60, kind: "text", parent: "p1", text: "六二 · 内卦之中", font: 42, maxLines: 1 },
-    { id: "p1s", x: 236, y: 520, w: 568, h: 44, kind: "text", parent: "p1", text: "阴爻居阴位 —— 女正位乎内", font: 28, maxLines: 1 },
-    { id: "p2", x: 1080, y: 400, w: 640, h: 230, kind: "panel" },
-    { id: "p2t", x: 1116, y: 432, w: 568, h: 60, kind: "text", parent: "p2", text: "九五 · 外卦之中", font: 42, maxLines: 1 },
-    { id: "p2s", x: 1116, y: 520, w: 568, h: 44, kind: "text", parent: "p2", text: "阳爻居阳位 —— 男正位乎外", font: 28, maxLines: 1 },
-    { id: "x1", x: 96, y: 700, w: 1728, h: 130, kind: "panel" },
-    { id: "x1t", x: 132, y: 730, w: 1200, h: 70, kind: "text", parent: "x1", text: "君子以言有物，而行有恒。", font: 48, maxLines: 1 },
-    { id: "x1s", x: 1420, y: 744, w: 380, h: 40, kind: "text", parent: "x1", text: "《象传》· T1", font: 24, maxLines: 1 },
-  ],
-  s04: [
-    { id: "yao", x: 230, y: 160, w: 1590, h: 170, kind: "text", text: "初九：闲有家，悔亡。", font: 56, maxLines: 2 },
-    { id: "quote", x: 230, y: 380, w: 1020, h: 320, kind: "panel" },
-    { id: "quoteText", x: 270, y: 420, w: 940, h: 180, kind: "text", parent: "quote", text: "俗谚曰：教妇初来，教儿婴孩。", font: 46, lh: 1.35, maxLines: 2 },
-    { id: "quoteSrc", x: 270, y: 620, w: 700, h: 40, kind: "text", parent: "quote", text: "《颜氏家训 · 教子》· T1", font: 24, maxLines: 1 },
-    { id: "side", x: 1290, y: 380, w: 530, h: 320, kind: "panel" },
-    { id: "sideT", x: 1330, y: 420, w: 450, h: 100, kind: "text", parent: "side", text: "闲 = 防闲 · 栅栏", font: 44, maxLines: 2 },
-    { id: "sideS", x: 1330, y: 560, w: 450, h: 80, kind: "text", parent: "side", text: "趁未乱，先立规矩", font: 28, maxLines: 2 },
-    { id: "strip", x: 230, y: 740, w: 1590, h: 170, kind: "panel" },
-    { id: "stripNote", x: 1330, y: 790, w: 450, h: 90, kind: "text", parent: "strip", text: "阳爻居阳位·内卦之下", font: 32, maxLines: 2 },
-  ],
-  s05: [
-    { id: "yao", x: 230, y: 160, w: 1590, h: 170, kind: "text", text: "六二：无攸遂，在中馈，贞吉。", font: 56, maxLines: 2 },
-    { id: "quote", x: 230, y: 380, w: 1020, h: 320, kind: "panel" },
-    { id: "quoteText", x: 270, y: 420, w: 940, h: 180, kind: "text", parent: "quote", text: "志士不饮盗泉之水，廉者不受嗟来之食。", font: 46, lh: 1.35, maxLines: 2 },
-    { id: "quoteSrc", x: 270, y: 620, w: 760, h: 40, kind: "text", parent: "quote", text: "《后汉书 · 列女传 · 乐羊子妻》· T1", font: 24, maxLines: 1 },
-    { id: "side", x: 1290, y: 380, w: 530, h: 320, kind: "panel" },
-    { id: "sideT", x: 1330, y: 420, w: 450, h: 100, kind: "text", parent: "side", text: "中馈 · 家中饮食", font: 44, maxLines: 2 },
-    { id: "sideS", x: 1330, y: 560, w: 450, h: 80, kind: "text", parent: "side", text: "不逞能，不越位，把饭做在正中", font: 28, maxLines: 2 },
-    { id: "strip", x: 230, y: 740, w: 1590, h: 170, kind: "panel" },
-    { id: "stripNote", x: 1330, y: 790, w: 450, h: 90, kind: "text", parent: "strip", text: "阴爻居阴位·内卦正中", font: 32, maxLines: 2 },
-  ],
-  s06: [
-    { id: "yao", x: 230, y: 160, w: 1590, h: 170, kind: "text", text: "九三：家人嗃嗃，悔厉吉；妇子嘻嘻，终吝。", font: 50, maxLines: 2 },
-    { id: "quote", x: 230, y: 380, w: 1020, h: 320, kind: "panel" },
-    { id: "quoteText", x: 270, y: 420, w: 940, h: 180, kind: "text", parent: "quote", text: "父母威严而有慈，则子女畏慎而生孝矣。", font: 46, lh: 1.35, maxLines: 2 },
-    { id: "quoteSrc", x: 270, y: 620, w: 700, h: 40, kind: "text", parent: "quote", text: "《颜氏家训 · 治家》· T1", font: 24, maxLines: 1 },
-    { id: "side", x: 1290, y: 380, w: 530, h: 320, kind: "panel" },
-    { id: "sideT", x: 1330, y: 420, w: 450, h: 100, kind: "text", parent: "side", text: "嗃嗃 = 严厉｜嘻嘻 = 没规矩", font: 36, maxLines: 2 },
-    { id: "sideS", x: 1330, y: 560, w: 450, h: 80, kind: "text", parent: "side", text: "严了会别扭，松了会散掉", font: 28, maxLines: 2 },
-    { id: "strip", x: 230, y: 740, w: 1590, h: 170, kind: "panel" },
-    { id: "stripNote", x: 1330, y: 790, w: 450, h: 90, kind: "text", parent: "strip", text: "阳爻居阳位·内卦之上", font: 32, maxLines: 2 },
-  ],
-  s07: [
-    { id: "c1", x: 96, y: 150, w: 860, h: 180, kind: "panel" },
-    { id: "c1t", x: 136, y: 190, w: 780, h: 90, kind: "text", parent: "c1", text: "六四：富家，大吉。", font: 54, maxLines: 1 },
-    { id: "c2", x: 96, y: 360, w: 860, h: 180, kind: "panel" },
-    { id: "c2t", x: 136, y: 400, w: 780, h: 90, kind: "text", parent: "c2", text: "九五：王假有家，勿恤，吉。", font: 50, maxLines: 1 },
-    { id: "warn", x: 96, y: 570, w: 860, h: 100, kind: "chip" },
-    { id: "warnT", x: 128, y: 598, w: 800, h: 50, kind: "text", parent: "warn", text: "「假」古注两读：至 / 大　存疑，不定论", font: 32, maxLines: 1 },
-    { id: "q", x: 1010, y: 150, w: 814, h: 280, kind: "panel" },
-    { id: "qT", x: 1050, y: 196, w: 734, h: 130, kind: "text", parent: "q", text: "大姒嗣徽音，则百斯男。", font: 52, lh: 1.35, maxLines: 2 },
-    { id: "qS", x: 1050, y: 350, w: 600, h: 40, kind: "text", parent: "q", text: "《诗经 · 大雅 · 思齐》· T1", font: 24, maxLines: 1 },
-    { id: "note", x: 1010, y: 470, w: 814, h: 200, kind: "panel" },
-    { id: "noteT", x: 1050, y: 510, w: 734, h: 70, kind: "text", parent: "note", text: "文王之家：女正位乎内", font: 40, maxLines: 1 },
-    { id: "noteS", x: 1050, y: 592, w: 734, h: 40, kind: "text", parent: "note", text: "与六二、九五的「正位」互证", font: 26, maxLines: 1 },
-  ],
-  s08: [
-    { id: "yao", x: 96, y: 220, w: 1728, h: 170, kind: "text", text: "上九：有孚威如，终吉。", font: 62, maxLines: 1 },
-    { id: "a", x: 240, y: 470, w: 660, h: 220, kind: "panel" },
-    { id: "aT", x: 280, y: 510, w: 580, h: 70, kind: "text", parent: "a", text: "有孚 · 诚信", font: 46, maxLines: 1 },
-    { id: "aS", x: 280, y: 596, w: 580, h: 40, kind: "text", parent: "a", text: "有孚威如，终吉（《周易·家人·上九》）", font: 24, maxLines: 1 },
-    { id: "b", x: 1020, y: 470, w: 660, h: 220, kind: "panel" },
-    { id: "bT", x: 1060, y: 510, w: 580, h: 70, kind: "text", parent: "b", text: "威如 · 威严", font: 46, maxLines: 1 },
-    { id: "bS", x: 1060, y: 596, w: 580, h: 40, kind: "text", parent: "b", text: "这个家才立得住", font: 26, maxLines: 1 },
-  ],
-  s09: [
-    { id: "srcHex", x: 96, y: 170, w: 360, h: 430, kind: "panel" },
-    { id: "srcT", x: 126, y: 200, w: 300, h: 40, kind: "text", parent: "srcHex", text: "本卦 · 家人", font: 26, maxLines: 1 },
-    { id: "k1", x: 520, y: 160, w: 418, h: 180, kind: "panel" },
-    { id: "k2", x: 962, y: 160, w: 418, h: 180, kind: "panel" },
-    { id: "k3", x: 1404, y: 160, w: 418, h: 180, kind: "panel" },
-    { id: "k4", x: 520, y: 360, w: 418, h: 180, kind: "panel" },
-    { id: "k5", x: 962, y: 360, w: 418, h: 180, kind: "panel" },
-    { id: "k6", x: 1404, y: 360, w: 418, h: 180, kind: "panel" },
-    { id: "kui", x: 520, y: 580, w: 1302, h: 240, kind: "panel" },
-    { id: "kuiT", x: 560, y: 620, w: 900, h: 70, kind: "text", parent: "kui", text: "家道穷必乖，故受之以睽。", font: 46, maxLines: 1 },
-    { id: "kuiS", x: 560, y: 710, w: 900, h: 44, kind: "text", parent: "kui", text: "家人倒置 = 火泽睽：同一家人，倒着看就是背离", font: 26, maxLines: 1 },
-  ],
-  s09b: [
-    { id: "kui", x: 96, y: 190, w: 1728, h: 410, kind: "panel" },
-    { id: "kuiT", x: 140, y: 230, w: 1000, h: 100, kind: "text", parent: "kui", text: "家道穷必乖，故受之以睽。", font: 60, maxLines: 1 },
-    { id: "kuiS", x: 140, y: 348, w: 1000, h: 50, kind: "text", parent: "kui", text: "睽者，乖也。——《序卦传》", font: 34, maxLines: 1 },
-    { id: "kuiN", x: 140, y: 470, w: 1000, h: 50, kind: "text", parent: "kui", text: "同一家人，正着看是家，倒着看是睽", font: 32, maxLines: 1 },
-    { id: "lab1", x: 1180, y: 400, w: 200, h: 40, kind: "text", parent: "kui", text: "家人 · 正看", font: 24, maxLines: 1 },
-    { id: "lab2", x: 1480, y: 400, w: 200, h: 40, kind: "text", parent: "kui", text: "睽 · 倒置", font: 24, maxLines: 1 },
-  ],
-  s10: [
-    { id: "big", x: 96, y: 180, w: 1728, h: 200, kind: "text", text: "言有物，行有恒。", font: 100, maxLines: 1 },
-    { id: "end", x: 96, y: 520, w: 1728, h: 300, kind: "panel" },
-    { id: "endT", x: 140, y: 560, w: 1200, h: 60, kind: "text", parent: "end", text: "观象 · 一卦一故事 · 第37卦 家人", font: 34, maxLines: 1 },
-    { id: "endS", x: 140, y: 640, w: 1640, h: 44, kind: "text", parent: "end", text: "来源：周易正义 · 诗经 · 颜氏家训 · 后汉书 · 序卦传", font: 24, maxLines: 1 },
-    { id: "endC", x: 140, y: 700, w: 1640, h: 44, kind: "text", parent: "end", text: "经典讲读，不构成占卜、预测或任何决策建议；引文以通行本为底本", font: 24, maxLines: 1 },
-  ],
-};
+const t = (id: string, x: number, y: number, w: number, h: number, text: string, font: number, maxLines = 1, parent?: string): Box => ({ id, x, y, w, h, kind: "text", text, font, maxLines, ...(parent ? { parent } : {}) });
+const p = (id: string, x: number, y: number, w: number, h: number): Box => ({ id, x, y, w, h, kind: "panel" });
 
-// 文本宽度估算（CJK 1em、ASCII 0.56em），供 gate1 判溢出
-export const estWidth = (text: string, font: number) =>
-  [...text].reduce((s, ch) => s + (/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(ch) ? 1 : 0.56) * font, 0);
+export function boxesFor(kind: string, d: any): Box[] {
+  switch (kind) {
+    case "quoteHero":
+      return [
+        t("q1", 96, 210, 1180, 240, d.q1, 74, 1), t("q2", 96, 500, 1180, 240, d.q2, 74, 1),
+        p("side", 1332, 196, 492, 556), t("sideTitle", 1368, 226, 430, 44, d.sideTitle, 26, 1, "side"),
+        t("sideL1", 1368, 330, 420, 56, d.sideItems[0], 36, 1, "side"), t("sideL2", 1368, 420, 420, 56, d.sideItems[1], 36, 1, "side"), t("sideL3", 1368, 510, 420, 56, d.sideItems[2], 36, 1, "side"),
+        t("sideTag", 1368, 640, 440, 44, d.sideTag, 24, 1, "side"),
+      ];
+    case "hexHero":
+      return [
+        p("hex", 120, 160, 520, 470), t("hexName", 150, 186, 460, 40, d.name + " · 第" + d.hexNo + "卦", 26, 1, "hex"),
+        p("guaci", 700, 160, 1124, 210), t("guaciText", 740, 200, 1044, 100, d.guaci, 68, 1, "guaci"), t("guaciTag", 740, 310, 420, 40, d.guaciTag, 24, 1, "guaci"),
+        p("flow1", 700, 430, 320, 170), t("flow1t", 730, 462, 260, 60, d.lower.t, 40, 1, "flow1"), t("flow1s", 730, 536, 260, 40, d.lower.s, 26, 1, "flow1"),
+        { id: "arrow", x: 1028, y: 480, w: 94, h: 60, kind: "decor" },
+        p("flow2", 1134, 430, 320, 170), t("flow2t", 1164, 462, 260, 60, d.upper.t, 40, 1, "flow2"), t("flow2s", 1164, 536, 260, 40, d.upper.s, 26, 1, "flow2"),
+        p("xiang", 700, 660, 1124, 180), t("xiangText", 740, 700, 1044, 90, d.xiang, 52, 1, "xiang"), t("xiangTag", 1134, 604, 420, 36, d.xiangTag || "", 26, 1),
+      ];
+    case "twoPanel":
+      return [
+        t("t1", 96, 150, 1728, 110, d.head, 66, 1), t("t2", 96, 274, 1728, 70, d.sub, 36, 1),
+        p("p1", 200, 400, 640, 230), t("p1t", 236, 432, 568, 60, d.p1.t, 42, 1, "p1"), t("p1s", 236, 520, 568, 44, d.p1.s, 28, 1, "p1"),
+        p("p2", 1080, 400, 640, 230), t("p2t", 1116, 432, 568, 60, d.p2.t, 42, 1, "p2"), t("p2s", 1116, 520, 568, 44, d.p2.s, 28, 1, "p2"),
+        p("x1", 96, 700, 1728, 130), t("x1t", 132, 730, 1200, 70, d.banner.t, 48, 1, "x1"), t("x1s", 1420, 744, 380, 40, d.banner.s, 24, 1, "x1"),
+      ];
+    case "yaoScene": {
+      const fY = d.yao.length > 19 ? 50 : 56;
+      const fQ = d.quote.t.length > 22 ? 42 : 46;
+      return [
+        t("yao", 230, 160, 1590, 170, d.yao, fY, 2),
+        p("quote", 230, 380, 1020, 320), t("quoteText", 270, 420, 940, 180, d.quote.t, fQ, 2, "quote"), t("quoteSrc", 270, 620, 800, 40, d.quote.src, 24, 1, "quote"),
+        p("side", 1290, 380, 530, 320), t("sideT", 1330, 420, 450, 100, d.side.t, d.side.t.length > 10 ? 36 : 44, 2, "side"), t("sideS", 1330, 560, 450, 80, d.side.s, 28, 2, "side"),
+        p("strip", 230, 740, 1590, 170), t("stripNote", 1330, 790, 450, 90, d.note, 32, 2, "strip"),
+      ];
+    }
+    case "dualYao":
+      return [
+        p("c1", 96, 150, 860, 180), t("c1t", 136, 190, 780, 90, d.c1, d.c1.length > 18 ? 38 : d.c1.length > 13 ? 46 : 54, 1, "c1"),
+        p("c2", 96, 360, 860, 180), t("c2t", 136, 400, 780, 90, d.c2, d.c2.length > 18 ? 36 : d.c2.length > 13 ? 44 : 50, 1, "c2"),
+        { id: "warn", x: 96, y: 570, w: 860, h: 100, kind: "chip" }, t("warnT", 128, 598, 800, 50, d.warn, 32, 1, "warn"),
+        p("q", 1010, 150, 814, 280), t("qT", 1050, 196, 734, 130, d.quote.t, 52, 2, "q"), t("qS", 1050, 350, 700, 40, d.quote.src, 24, 1, "q"),
+        p("note", 1010, 470, 814, 200), t("noteT", 1050, 510, 734, 70, d.note.t, 40, 1, "note"), t("noteS", 1050, 592, 734, 40, d.note.s, 26, 1, "note"),
+      ];
+    case "singleYao":
+      return [
+        t("yao", 96, 220, 1728, 170, d.yao, 62, 1),
+        p("a", 240, 470, 660, 220), t("aT", 280, 510, 580, 70, d.cards[0].t, 46, 1, "a"), t("aS", 280, 596, 600, 40, d.cards[0].s, 24, 1, "a"),
+        p("b", 1020, 470, 660, 220), t("bT", 1060, 510, 580, 70, d.cards[1].t, 46, 1, "b"), t("bS", 1060, 596, 600, 40, d.cards[1].s, 26, 1, "b"),
+      ];
+    case "changeGrid": {
+      const xs = [520, 962, 1404], ys = [160, 360];
+      const out: Box[] = [p("srcHex", 96, 170, 360, 430), t("srcT", 126, 200, 320, 40, d.baseTitle, 26, 1, "srcHex")];
+      for (let i = 0; i < 6; i++) {
+        const x = xs[i % 3], y = ys[Math.floor(i / 3)];
+        out.push(p("k" + (i + 1), x, y, 418, 180));
+        out.push(t("k" + (i + 1) + "t", x + 28, y + 36, 250, 44, d.titles ? d.titles[i] : gridTitle(d.bits, i), 30, 1, "k" + (i + 1)));
+        out.push(t("k" + (i + 1) + "s", x + 28, y + 102, 250, 44, d.tags[i], 26, 1, "k" + (i + 1)));
+      }
+      return out;
+    }
+    case "inversion":
+      return [
+        p("kui", 96, 190, 1728, 410),
+        t("kuiT", 140, 230, 1000, 100, d.quote, 60, 1, "kui"), t("kuiS", 140, 348, 1000, 50, d.quotesrc, 34, 1, "kui"), t("kuiN", 140, 470, 1040, 50, d.note, 32, 1, "kui"),
+        t("lab1", 1180, 400, 200, 40, d.leftLabel, 24, 1, "kui"), t("lab2", 1480, 400, 200, 40, d.rightLabel, 24, 1, "kui"),
+      ];
+    case "endSlate":
+      return [
+        t("big", 96, 180, 1728, 220, d.big, d.big.length > 9 ? 76 : 100, 1),
+        p("end", 96, 520, 1728, 300), t("endT", 140, 560, 1300, 60, d.title, 34, 1, "end"),
+        t("endS", 140, 640, 1640, 44, d.sources, 24, 1, "end"), t("endC", 140, 700, 1640, 44, d.compliance, 24, 1, "end"),
+      ];
+    default:
+      throw new Error("unknown scene kind: " + kind);
+  }
+}
+export const gridTitle = (bits: number[], i: number) => yaoLabel(bits, i) + " → " + byBits(flip(bits, i)).full;
+export const estWidth = (text: string, font: number) => [...text].reduce((s, ch) => s + (/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(ch) ? 1 : 0.56) * font, 0);
 export const estLines = (b: Box) => Math.max(1, Math.ceil(estWidth(b.text || "", b.font || 28) / b.w));

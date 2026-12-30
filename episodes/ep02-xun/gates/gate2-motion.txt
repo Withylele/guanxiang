@@ -1,0 +1,4 @@
+gate2-motion  PASS
+frames=399 static=17 longest_static=0.50s (limit 2.5s)
+diff min/p50/max=4.6e-05/0.000738/0.254998
+violations=[]

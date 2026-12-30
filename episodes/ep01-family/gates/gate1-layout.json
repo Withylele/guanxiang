@@ -1,21 +1,24 @@
 {
   "gate": "gate1-layout",
   "episode": "ep01-family",
-  "generated_at": "2026-12-30T15:29:51.717Z",
-  "source": "src/layout.ts",
+  "generated_at": "2026-12-30T16:49:03.633Z",
+  "source": "src/layout.ts + src/hex.ts",
   "scenes": 11,
-  "boxes": 101,
-  "text_boxes": 66,
-  "pairs_checked": 393,
+  "boxes": 110,
+  "text_boxes": 76,
+  "pairs_checked": 518,
+  "onscreen_chars": 818,
+  "content_sha": "67f36553a0ef44ba",
   "rules": {
-    "overlap": "矩形相交面积>0 且非父子包含关系",
+    "overlap": "矩形相交>0 且非父子",
     "safe_area": [
       96,
       104,
       1728,
       840
     ],
-    "text_width_est": "CJK=1em, ASCII=0.56em, 行数=ceil(宽/框宽)"
+    "text_width_est": "CJK 1em / ASCII 0.56em，行数=ceil(宽/框宽)",
+    "integrity": "refs 必须存在于 assertions；每句以句末标点结尾；非 T3 断言必须带原文摘录；断言不得悬空"
   },
   "violations": [],
   "passed": true

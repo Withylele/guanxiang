@@ -1,0 +1,4 @@
+gate3-audio  PASS
+LUFS=-16.7 LRA=2.8 TP=-4.5dBFS peak=0.5959 clip=0
+max_av_dev=0.028s mp4_lag=0.045 lines=41
+violations=[]

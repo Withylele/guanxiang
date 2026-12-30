@@ -1,0 +1,27 @@
+{
+  "gate": "gate4-spec",
+  "episode": "ep03-weiji",
+  "content_sha": "ed7375c55c6d2dbf",
+  "generated_at": "2026-12-31T01:05:30.095411",
+  "source": "261231观象系列-第03集-火水未济-宋瓷网格.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "frames": 5734,
+  "duration_s": 191.211,
+  "budget_s": 195.0,
+  "duration_dev_pct": -1.94,
+  "bitrate_bps": 492569,
+  "size_bytes": 11773089,
+  "vcodec": "h264",
+  "pix_fmt": "yuv420p",
+  "audio": [
+    {
+      "codec": "aac",
+      "sr": "48000",
+      "ch": 2
+    }
+  ],
+  "violations": [],
+  "passed": true
+}

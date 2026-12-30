@@ -8,7 +8,7 @@ const script = JSON.parse(fs.readFileSync(path.join("episodes", epId, "script.js
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") });
 const tl = JSON.parse(fs.readFileSync(path.join("episodes", epId, "timeline.json"), "utf8"));
 const mm = String(Math.floor(tl.total_s / 60)).padStart(2, "0") + ":" + String(Math.floor(tl.total_s % 60)).padStart(2, "0");
-const inputProps = { epId, ...script.episode, durText: mm };
+const inputProps = { epId, ...script.episode, bits: script.episode.bits, durText: mm };
 const composition = await selectComposition({ serveUrl, id: "Cover", inputProps });
 fs.mkdirSync("out/render", { recursive: true });
 await renderStill({ composition, serveUrl, output: "out/render/cover.png", frame: 0, inputProps, imageFormat: "png" });
