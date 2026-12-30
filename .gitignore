@@ -1,0 +1,15 @@
+# deps
+node_modules/
+# 大产物与中间产物（可由源码重建）
+out/**/*.mp4
+out/render/
+public/audio/
+episodes/*/build/
+*.mp4
+*.wav
+*.mp3
+# 只读参考仓库（本地）
+.ref/
+# 系统
+.DS_Store
+*.log

@@ -1,0 +1,24 @@
+:root{
+  --yuebai:#F2F4F0;      /* 月白 · 背景 */
+  --tianqing:#8FB2AC;    /* 天青 · 主色 */
+  --dai:#22323A;         /* 黛 · 正文 */
+  --songhua:#B9C6A5;     /* 松花 · 次色 */
+  --hui:#6C7F86;         /* 灰青 · 辅助文字 */
+  --qiuxiang:#B07A2A;    /* 秋香 · 唯一强调 */
+  --card:#FAFBF8;
+  --line:#C9D4CE;
+  --serif:"Noto Serif CJK SC","Noto Serif SC",serif;
+  --sans:"Noto Sans CJK SC","Noto Sans SC",sans-serif;
+  --mono:"Noto Sans Mono CJK SC","Noto Sans Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--yuebai)}
+.stage{position:absolute;inset:0;background:var(--yuebai);color:var(--dai);font-family:var(--sans);overflow:hidden}
+.quote{font-family:var(--serif);font-weight:600;letter-spacing:.02em;line-height:1.28}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:6px}
+.label{font-family:var(--mono);font-size:20px;letter-spacing:.14em;color:var(--hui)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:20px;padding:4px 14px;border:1.5px solid var(--line);border-radius:999px;color:var(--hui);background:var(--card)}
+.chip.t1{border-color:#9FBFA8;color:#3E6B4F}
+.chip.t2{border-color:#C8B47E;color:#7A5E1E}
+.chip.t3{border-color:#C99A8C;color:#8A4A3A}
+.chip.warn{border-color:var(--qiuxiang);color:var(--qiuxiang);background:#FBF4E6}

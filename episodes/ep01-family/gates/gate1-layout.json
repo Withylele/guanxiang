@@ -1,0 +1,22 @@
+{
+  "gate": "gate1-layout",
+  "episode": "ep01-family",
+  "generated_at": "2026-12-30T15:29:51.717Z",
+  "source": "src/layout.ts",
+  "scenes": 11,
+  "boxes": 101,
+  "text_boxes": 66,
+  "pairs_checked": 393,
+  "rules": {
+    "overlap": "矩形相交面积>0 且非父子包含关系",
+    "safe_area": [
+      96,
+      104,
+      1728,
+      840
+    ],
+    "text_width_est": "CJK=1em, ASCII=0.56em, 行数=ceil(宽/框宽)"
+  },
+  "violations": [],
+  "passed": true
+}

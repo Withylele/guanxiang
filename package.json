@@ -1,0 +1,25 @@
+{
+  "name": "guanxiang",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Episode out/render/episode.mp4",
+    "gate:1": "npx tsx scripts/gate1_layout.ts",
+    "gate:2": "python3 scripts/gate2_motion.py",
+    "gate:3": "python3 scripts/gate3_audio.py",
+    "gate:4": "python3 scripts/gate4_spec.py",
+    "timeline": "node scripts/build_timeline.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.552"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3"
+  }
+}
