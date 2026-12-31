@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模板A v3 · 白描连环画 · 风火家人</title>
+<style>
+  :root{ --yuebai:#F2F4F0; --tianqing:#8FB2AC; --dai:#22323A; --songhua:#B9C6A5; --hui:#6C7F86; --qiuxiang:#B07A2A; --line:#C9D4CE; --card:#FAFBF8; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#DDE4DF;font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;color:var(--dai)}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--yuebai);overflow:hidden;box-shadow:0 10px 40px rgba(34,50,58,.18)}
+  svg#paper{position:absolute;inset:0;width:100%;height:100%}
+  .art{position:absolute;mix-blend-mode:multiply;pointer-events:none;opacity:0}
+  .art.show{opacity:1;transition:opacity .55s ease}
+  .hud{position:absolute;left:6%;top:5.2%;display:flex;gap:14px;align-items:baseline;z-index:5}
+  .hud .b{font-family:"Noto Serif CJK SC",serif;font-weight:800;font-size:2.0vw;letter-spacing:.2em}
+  .hud .n{font-size:1.1vw;color:var(--hui)}
+  .hudR{position:absolute;right:6%;top:5.4%;font-size:1.05vw;color:var(--hui);font-family:"Noto Sans Mono CJK SC",monospace;letter-spacing:.1em;z-index:5}
+  #cap{position:absolute;left:0;right:0;bottom:5.6%;display:flex;justify-content:center;pointer-events:none;z-index:5}
+  #cap span{background:rgba(250,251,248,.95);border:1px solid var(--line);border-radius:6px;padding:.45em 1.05em;font-size:1.72vw;font-weight:500;max-width:86%;text-align:center}
+  #bar{position:absolute;left:0;top:0;height:3px;background:var(--qiuxiang);width:0;z-index:6}
+  #ctrl{position:absolute;right:6%;top:9.4%;display:flex;gap:8px;z-index:6}
+  #ctrl button{font:inherit;font-size:.9vw;color:var(--hui);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.26em .9em;cursor:pointer}
+  .ink path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);fill-opacity:0;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1), fill-opacity .45s ease}
+  .ink.fillpath path{fill-opacity:0;transition:fill-opacity .5s ease}
+  .go .ink path{stroke-dashoffset:0;transition-delay:calc(var(--d)*1s + var(--k)*55ms), calc(var(--d)*1s + .45s)}
+  .go .ink.fillpath path{fill-opacity:1;transition-delay:calc(var(--d)*1s + .4s)}
+  .w{opacity:0;transform:translateY(14px)}
+  .go .w{opacity:1;transform:none;transition:opacity .5s ease, transform .55s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d)*1s)}
+  .pop{opacity:0;transform:scale(.9) translateY(10px);transform-box:fill-box;transform-origin:50% 100%}
+  .go .pop{opacity:1;transform:none;transition:opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d)*1s)}
+  .scene{opacity:0;pointer-events:none}
+  .scene.on{opacity:1}
+  .scene.on .art{opacity:1;transform:none;transition:opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+  .art{transform:translateY(14px)}
+  .flick{animation:flick 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 92%}
+  @keyframes flick{from{transform:scale(1,.96) rotate(-1.4deg)}to{transform:scale(1.03,1.05) rotate(1.6deg)}}
+  .glowp{animation:glowp 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+  @keyframes glowp{from{opacity:.42;transform:scale(.96)}to{opacity:.95;transform:scale(1.05)}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <svg id="paper" viewBox="0 0 1600 900" aria-label="风火家人 · 白描连环画演示"></svg>
+  <div class="hud"><div class="b">观象</div><div class="n">第37卦 · 风火家人</div></div>
+  <div class="hudR">白描连环画 · 插画版 v3</div>
+  <div id="ctrl"><button id="btnPlay">暂停</button><button id="btnReplay">重播</button></div>
+  <div id="cap"><span id="capText"></span></div>
+  <div id="bar"></div>
+</div></div>
+<script src="./rough.js"></script>
+<script src="./anime.js"></script>
+<script>
+/*__ASSETS__*/
+/*__IMG__*/
+const NS = "http://www.w3.org/2000/svg";
+const paper = document.getElementById("paper");
+const stage = document.getElementById("stage");
+const RC = rough.svg(paper);
+{ const d = document.createElementNS(NS,"defs"); d.innerHTML = '<radialGradient id="fg"><stop offset="0%" stop-color="#E7B24E" stop-opacity="0.7"/><stop offset="48%" stop-color="#B07A2A" stop-opacity="0.28"/><stop offset="100%" stop-color="#B07A2A" stop-opacity="0"/></radialGradient>'; paper.appendChild(d); }
+const C = { ink:"#22323A", fire:"#B07A2A", wind:"#8FB2AC", soft:"#B9C6A5", hui:"#6C7F86", line:"#C9D4CE" };
+const S1 = { stroke:C.ink, strokeWidth:3, roughness:1.15, bowing:1.2, fill:"none" };
+const S1b = { stroke:C.ink, strokeWidth:5.5, roughness:1.05, fill:"none" };
+const S2 = { stroke:C.fire, strokeWidth:2.4, roughness:1.2, fill:C.fire, fillStyle:"hachure", hachureAngle:-38, hachureGap:7, fillWeight:1.5 };
+const S3 = { stroke:C.wind, strokeWidth:3.4, roughness:0.95, fill:"none" };
+const S4 = { stroke:C.hui, strokeWidth:2, roughness:1.3, fill:"none" };
+const S5 = { stroke:C.line, strokeWidth:2.4, roughness:1.1, fill:"none" };
+const S6 = { stroke:C.ink, strokeWidth:2.2, roughness:1.2, fill:"none" };
+
+function el(tag, attrs){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function txt(parent, x, y, str, o={}){
+  const t = el("text", { x, y, "text-anchor": o.anchor||"middle", "font-family": o.mono?'"Noto Sans Mono CJK SC",monospace':'"Noto Serif CJK SC",serif', "font-size": o.size||40, "font-weight": o.weight||700, fill: o.fill||C.ink, "letter-spacing": o.ls||".03em" });
+  t.textContent = str; parent.appendChild(t); return t;
+}
+let kseq = 0;
+function shape(scene, delay, kind, make){
+  const g = el("g", {}); g.style.setProperty("--d", delay); g.setAttribute("class", "ink" + (kind==="fill" ? " fillpath" : ""));
+  scene.appendChild(g); make(g);
+  g.querySelectorAll("path").forEach(p=>{ p.style.setProperty("--k", (kseq++)%6); try{ p.style.setProperty("--len", Math.ceil(p.getTotalLength())); }catch(e){ p.style.setProperty("--len", 600); } });
+  return g;
+}
+function wtext(scene, delay, x, y, str, o={}){ const t = txt(scene, x, y, str, o); t.setAttribute("class","w"); t.style.setProperty("--d", delay); return t; }
+function popWrap(scene, delay, inner){
+  const g = el("g", {}); g.setAttribute("class","pop"); g.style.setProperty("--d", delay); g.innerHTML = inner; scene.appendChild(g); return g;
+}
+function icon(name, size, color){
+  return '<g class="ico" style="color:'+color+'"><g transform="scale('+(size/72).toFixed(4)+')">'+ASSETS.icons[name]+'</g></g>';
+}
+function fireGlow(scene, delay, cx, cy, r){
+  const g = el("g", {}); g.style.setProperty("--d", delay); g.setAttribute("class","pop"); scene.appendChild(g);
+  const e = el("ellipse", { cx, cy, rx: Math.round(r*1.2), ry: Math.round(r*1.05), fill: "url(#fg)" });
+  e.setAttribute("class", "glowp"); g.appendChild(e); return g;
+}
+/* 图片：白底相乘混入月白自动去底；按内容包围盒对齐地平线与中心 */
+function placeImg(scene, key, o){
+  const m = IMG_META[key]; const sc = o.h / m.bh;
+  const im = document.createElement("img"); im.className = "art"; im.src = IMG[key];
+  im.style.width = Math.round(m.W * sc) + "px"; im.style.height = Math.round(m.H * sc) + "px";
+  im.style.left = Math.round(o.cx - (m.bx + m.bw / 2) * sc) + "px";
+  im.style.top = Math.round(o.groundY - (m.by + m.bh) * sc) + "px";
+  im.style.setProperty("--d", (o.delay || 0) + "s"); im.dataset.scene = scene;
+  stage.appendChild(im); return im;
+}
+/* 手绘云气卷纹（自绘 SVG） */
+function curlD(cx, cy, r, turns, start){
+  let d = ""; const N = 26;
+  for (let i=0;i<=N;i++){ const t=i/N, a = start + t*turns*Math.PI*2, rr = r*(1 - 0.72*t); const x = cx + Math.cos(a)*rr, y = cy + Math.sin(a)*rr; d += (i? " L ":"M ") + x.toFixed(1) + " " + y.toFixed(1); }
+  return d;
+}
+
+/* ===================== S1 题 ===================== */
+const Sc1 = el("g",{}); Sc1.setAttribute("class","scene"); paper.appendChild(Sc1);
+{
+  const bits=[1,0,1,0,1,1];
+  for(let r=0;r<6;r++){
+    const li=5-r, y=184+r*66;
+    if(bits[li]===1) shape(Sc1, 0.05+r*0.10, "line", g=>{ g.appendChild(RC.line(150,y,430,y,{...S1b})); });
+    else shape(Sc1, 0.05+r*0.10, "line", g=>{ g.appendChild(RC.line(150,y,268,y,{...S1b})); g.appendChild(RC.line(312,y,430,y,{...S1b})); });
+  }
+  shape(Sc1, 0.75, "line", g=>{ g.appendChild(RC.line(456,168,456,334,{...S1, strokeWidth:2.4})); g.appendChild(RC.line(456,382,456,548,{...S1, strokeWidth:2.4})); });
+  wtext(Sc1, 0.82, 476, 214, "上卦 · 巽（风）", {size:24, anchor:"start", mono:true, fill:C.wind});
+  wtext(Sc1, 0.90, 476, 512, "下卦 · 离（火）", {size:24, anchor:"start", mono:true, fill:C.fire});
+  wtext(Sc1, 0.95, 1090, 206, "第 37 卦 · 象 · 理 · 道", {size:24, mono:true, fill:C.hui, ls:".14em"});
+  wtext(Sc1, 1.05, 1090, 386, "风火家人", {size:126, weight:800, ls:".05em"});
+  wtext(Sc1, 1.22, 1090, 462, "从一堆火，看一个家", {size:38, weight:500, fill:C.hui});
+  popWrap(Sc1, 1.45, '<g transform="translate(1236,452)">'+icon("fire", 150, "var(--qiuxiang)")+'</g>').querySelector(".ico").classList.add("flick");
+}
+
+/* ===================== S2 屋与火 ===================== */
+const Sc2 = el("g",{}); Sc2.setAttribute("class","scene"); paper.appendChild(Sc2);
+{
+  shape(Sc2, 0.05, "line", g=>{ g.appendChild(RC.line(110,716,1490,716,{...S5})); });
+  placeImg("s2", "house", { cx: 452, groundY: 716, h: 486, delay: 0.2 });
+  fireGlow(Sc2, 0.9, 506, 602, 116);
+  const fg = popWrap(Sc2, 1.0, '<g transform="translate(442,540)">'+icon("fire", 128, "var(--qiuxiang)")+'</g>');
+  fg.querySelector(".ico").classList.add("flick");
+  shape(Sc2, 1.5, "line", g=>{ g.appendChild(RC.path("M 690 470 C 760 444, 830 484, 960 452", {...S3, strokeWidth:4})); });
+  shape(Sc2, 1.68, "line", g=>{ g.appendChild(RC.path("M 690 492 C 770 480, 850 516, 980 494", {...S3, strokeWidth:3, stroke:"#A9C4BF"})); });
+  shape(Sc2, 1.9, "line", g=>{ g.appendChild(RC.path(curlD(1118, 470, 46, 1.15, 2.4), {...S3, strokeWidth:3.4})); });
+  shape(Sc2, 2.02, "line", g=>{ g.appendChild(RC.path(curlD(1064, 500, 32, 1.0, 3.4), {...S3, strokeWidth:3})); });
+  wtext(Sc2, 1.25, 1250, 352, "风自火出", {size:76, weight:800});
+  wtext(Sc2, 1.45, 1250, 406, "《象传》· 火在内，风在外", {size:26, weight:500, fill:C.hui});
+}
+
+/* ===================== S3 内与外 ===================== */
+const Sc3 = el("g",{}); Sc3.setAttribute("class","scene"); paper.appendChild(Sc3);
+{
+  shape(Sc3, 0.05, "line", g=>{ g.appendChild(RC.circle(470,436,352,S1)); });
+  shape(Sc3, 0.20, "line", g=>{ g.appendChild(RC.circle(1130,436,352,S1)); });
+  wtext(Sc3, 0.40, 470, 232, "内 · 离 · 火", {size:38});
+  wtext(Sc3, 0.52, 1130, 232, "外 · 巽 · 风", {size:38});
+  popWrap(Sc3, 0.62, '<g transform="translate(400,356)">'+icon("fire", 142, "var(--qiuxiang)")+'</g>').querySelector(".ico").classList.add("flick");
+  shape(Sc3, 0.74, "line", g=>{ g.appendChild(RC.path(curlD(1150, 420, 62, 1.2, 2.2), {...S3, strokeWidth:4})); });
+  shape(Sc3, 0.84, "line", g=>{ g.appendChild(RC.path(curlD(1078, 452, 44, 1.05, 3.3), {...S3, strokeWidth:3.2})); });
+  shape(Sc3, 0.92, "line", g=>{ g.appendChild(RC.path(curlD(1216, 470, 36, 1.0, 2.0), {...S3, strokeWidth:3})); });
+  wtext(Sc3, 0.80, 470, 566, "火 · 中女", {size:26, mono:true, fill:C.hui});
+  wtext(Sc3, 1.0, 1130, 566, "风 · 长女", {size:26, mono:true, fill:C.hui});
+  shape(Sc3, 0.98, "line", g=>{ g.appendChild(RC.path("M 664 436 C 740 420, 800 452, 906 436", {...S3, strokeWidth:4.4})); g.appendChild(RC.polygon([[900,420],[940,436],[900,452]], {stroke:C.wind, fill:C.wind, fillStyle:"solid", roughness:0.6})); });
+  wtext(Sc3, 1.18, 800, 664, "先把里面理顺，外面才立得住", {size:38, weight:600});
+  wtext(Sc3, 1.34, 800, 710, "《彖传》：正家而天下定矣", {size:26, weight:500, fill:C.hui});
+}
+
+/* ===================== S4 家人 ===================== */
+const Sc4 = el("g",{}); Sc4.setAttribute("class","scene"); paper.appendChild(Sc4);
+{
+  wtext(Sc4, 0.05, 800, 168, "各守其分，各尽其责", {size:56, weight:800});
+  wtext(Sc4, 0.20, 800, 218, "卦辞只三个字：利女贞", {size:26, weight:500, fill:C.hui});
+  shape(Sc4, 0.15, "line", g=>{ g.appendChild(RC.line(110,716,1490,716,{...S5})); });
+  placeImg("s4", "father", { cx: 420, groundY: 716, h: 336, delay: 0.35 });
+  placeImg("s4", "mother", { cx: 800, groundY: 716, h: 320, delay: 0.55 });
+  placeImg("s4", "child", { cx: 1160, groundY: 716, h: 240, delay: 0.75 });
+  wtext(Sc4, 0.55, 420, 762, "父", {size:26, mono:true, fill:C.hui});
+  wtext(Sc4, 0.75, 800, 762, "母", {size:26, mono:true, fill:C.hui});
+  wtext(Sc4, 0.95, 1170, 762, "子", {size:26, mono:true, fill:C.hui});
+  shape(Sc4, 1.02, "line", g=>{ g.appendChild(RC.line(908, 682, 1016, 682, {...S6, strokeWidth:2.6})); g.appendChild(RC.path("M 914 682 C 922 716 1002 716 1010 682", {...S6, strokeWidth:2.6})); g.appendChild(RC.path("M 936 716 L 930 726", {...S6, strokeWidth:2.2})); g.appendChild(RC.path("M 988 716 L 994 726", {...S6, strokeWidth:2.2})); });
+  shape(Sc4, 1.22, "line", g=>{ g.appendChild(RC.path("M 944 664 C 934 640 952 624 942 598", {...S4, strokeWidth:2})); g.appendChild(RC.path("M 980 664 C 970 640 988 624 978 598", {...S4, strokeWidth:2})); });
+}
+
+/* ===================== S5 言与行 ===================== */
+const Sc5 = el("g",{}); Sc5.setAttribute("class","scene"); paper.appendChild(Sc5);
+{
+  wtext(Sc5, 0.05, 800, 158, "君子以言有物，而行有恒。", {size:44, weight:700});
+  shape(Sc5, 0.18, "line", g=>{ g.appendChild(RC.ellipse(410, 420, 500, 300, S1)); g.appendChild(RC.polygon([[330,556],[282,650],[404,566]], S1)); });
+  // 竹简
+  for (let i=0;i<5;i++){ shape(Sc5, 0.42+i*0.06, "line", g=>{ g.appendChild(RC.rectangle(338+i*30, 372, 22, 96, {...S6, strokeWidth:2.2})); }); }
+  shape(Sc5, 0.72, "line", g=>{ g.appendChild(RC.line(334, 396, 494, 396, {...S6, strokeWidth:2})); g.appendChild(RC.line(334, 444, 494, 444, {...S6, strokeWidth:2})); });
+  wtext(Sc5, 0.85, 410, 700, "言有物", {size:42});
+  // 石径
+  shape(Sc5, 0.70, "line", g=>{ g.appendChild(RC.path("M 840 610 C 960 566, 1080 600, 1200 540 C 1280 500, 1360 498, 1430 468", {...S4, strokeWidth:2.4})); });
+  const tiles = [
+    [[872,592],[944,586],[950,614],[878,622]],
+    [[996,568],[1062,562],[1066,588],[1000,594]],
+    [[1114,536],[1174,530],[1178,554],[1118,560]],
+    [[1222,500],[1276,494],[1279,516],[1226,522]],
+    [[1322,466],[1368,460],[1371,480],[1325,486]]
+  ];
+  tiles.forEach((q,i)=> shape(Sc5, 0.80+i*0.14, "line", g=>{ g.appendChild(RC.polygon(q, {...S6, strokeWidth:2, fill:"none"})); }));
+  wtext(Sc5, 1.42, 1120, 700, "行有恒", {size:42});
+}
+
+/* ===================== S6 收束 ===================== */
+const Sc6 = el("g",{}); Sc6.setAttribute("class","scene"); paper.appendChild(Sc6);
+{
+  wtext(Sc6, 0.15, 800, 250, "家风", {size:96, weight:800, ls:".12em"});
+  wtext(Sc6, 0.32, 800, 316, "不是讲出来的，是烧出来、传下去的", {size:30, weight:500, fill:C.hui});
+  fireGlow(Sc6, 0.45, 800, 548, 112);
+  const fg = popWrap(Sc6, 0.55, '<g transform="translate(722,470)">'+icon("fire", 160, "var(--qiuxiang)")+'</g>');
+  fg.querySelector(".ico").classList.add("flick");
+  [0,1,2,3,4,5,6,7].forEach(i=>{ const a=-Math.PI/2+(i-3.5)*0.30; shape(Sc6, 0.75+i*0.04, "line", g=>{ g.appendChild(RC.line(800+Math.cos(a)*128, 520+Math.sin(a)*128, 800+Math.cos(a)*176, 520+Math.sin(a)*176, {...S2, strokeWidth:2.4, fill:"none", stroke:C.fire})); }); });
+  wtext(Sc6, 1.15, 800, 686, "观象 · 一卦一故事 · 第37卦 家人", {size:26, weight:500, fill:C.hui});
+  wtext(Sc6, 1.28, 800, 730, "白描插画：AI 生成 · OpenMoji（CC BY-SA 4.0）｜ 线条与动效：Rough.js · anime.js（MIT）", {size:20, weight:500, fill:C.hui, mono:true, ls:".02em"});
+}
+
+/* ===================== 时间轴 ===================== */
+const SCENES = [
+  { el:Sc1, dur:6,  cap:"先看一卦：上面是风，下面是火。" },
+  { el:Sc2, dur:10, cap:"火在屋里烧，风才从屋檐下出去。《象传》：风自火出。" },
+  { el:Sc3, dur:9,  cap:"内里是火，外面才是风——先把里面理顺，外面才立得住。" },
+  { el:Sc4, dur:10, cap:"各守其分，各尽其责。《彖传》：正家而天下定矣。" },
+  { el:Sc5, dur:8,  cap:"《象传》：君子以言有物，而行有恒。" },
+  { el:Sc6, dur:7,  cap:"家风不是讲出来的，是烧出来、传下去的。" }
+];
+const TOTAL = SCENES.reduce((s,x)=>s+x.dur,0);
+window.__capList = SCENES.map(s=>({dur:s.dur, cap:s.cap, len:[...s.cap].length}));
+const capText = document.getElementById("capText"), bar = document.getElementById("bar");
+const btnPlay = document.getElementById("btnPlay"), btnReplay = document.getElementById("btnReplay");
+const arts = Array.from(document.querySelectorAll("img.art"));
+let t0 = performance.now(), paused = false, cur = -1;
+function show(i){
+  SCENES.forEach((s,k)=>{ s.el.classList.toggle("on", k===i); if(k===i){ s.el.classList.remove("go"); void s.el.getBoundingClientRect(); s.el.classList.add("go"); } });
+  arts.forEach(a=>a.classList.toggle("show", a.dataset.scene === "s" + (i+1)));
+  capText.textContent = SCENES[i].cap;
+  if (window.anime) anime({ targets: capText, opacity:[0,1], translateY:[8,0], duration:380, easing:"easeOutQuad" });
+}
+function frame(){
+  if(!paused){
+    const t = ((performance.now()-t0)/1000) % TOTAL;
+    let acc=0, idx=0; for(let i=0;i<SCENES.length;i++){ acc+=SCENES[i].dur; if(t<acc){ idx=i; break; } }
+    if(idx!==cur){ cur=idx; show(idx); }
+    bar.style.width = (t/TOTAL*100).toFixed(2)+"%";
+  }
+  requestAnimationFrame(frame);
+}
+btnPlay.onclick = ()=>{ paused=!paused; btnPlay.textContent = paused?"继续":"暂停"; };
+btnReplay.onclick = ()=>{ cur=-1; t0=performance.now(); SCENES.forEach(s=>s.el.classList.remove("go","on")); arts.forEach(a=>a.classList.remove("show")); paused=false; btnPlay.textContent="暂停"; };
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
