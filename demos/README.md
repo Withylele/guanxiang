@@ -1,19 +1,16 @@
-# demos · 两套模板演示（等你确认）
+# demos · 模板演示与文案
 
-先看这两个 HTML（双击即在浏览器里播，约 50 秒一循环，可暂停/重播）：
+## 当前主推：模板 A v2 · 手绘线稿 + 开源插画
+- `tpl-a-handdrawn-v2.html` —— **新版**，50 秒循环；
+  - 人物：Open Peeps（CC0）拼装（父/母/子），脸部按官方偏移对位；
+  - 元素：OpenMoji black（CC BY-SA 4.0）——火、风、碗、箱、脚印；
+  - 线条：Rough.js（MIT）+ anime.js（MIT）；
+  - 设计验收单：`tpl-a2/DESIGN-QA.md`；版式自检：`python3 tpl-a2/qa_check.py`（实测 0 违规）；
+  - 预览：`preview-a-v2.png`（6 镜）、`final-a2-0..5.png`；
+  - 构建：`python3 tpl-a2/build.py`（template.html + assets/peeps + assets/om_*.svg → 自包含 html）。
+- 文案：`scripts-jiaren.md`（A《火在屋里》配这一版；B《舜的家》配剪影舞台）。
 
-| 文件 | 模板 | 开源来源与许可证 | 二创了什么 |
-|---|---|---|---|
-| `tpl-a-rough-sketch.html` | 手绘线稿白板 | Rough.js 4.6.6（MIT）、anime.js 3.2.2（MIT），已内联，离线可用 | 取 Rough.js 的 sketchy 线稿画法与 anime.js 的时间轴/字幕动效，画了卦画、屋与火、内外圈、三个人物、言/行符号；配色换成宋瓷色 |
-| `tpl-b-shadow-stage.html` | 单文件分层剪影舞台 | 结构参考 SVG Scene Atlas（erwin50331，代码 MIT / 美术 CC BY 4.0），**未使用其美术**，人物与场景全部自绘；零依赖 | 借它「单 HTML、无库、分层 SVG 场景、自动循环、可交互」的结构；改造成皮影/剪影舞台（幕条、灯火、人物走位） |
-
-配套文案：`scripts-jiaren.md`（A、B 两套，含分幕表与台账）。
-
-## 与 v2 相比改了什么
-- 画面：从「文字卡 + 小图」改为**插画/剪影驱动**，动画服务「象」（火苗跳、风线出窗、人物走位、灯一盏盏亮）。
-- 内容：不再逐爻翻译；改为 **象 → 理 → 道**，一卦只讲一个核心（内正外顺 / 你自己是不是那团火）。
-- **删掉变卦**（单爻翻转推六个变卦的讲法是错的，已全部移除）。
-- 加入南怀瑾（理象数）与曾仕强（《易经的智慧》家人卦）的讲述思路，转述标 T2。
-
-## 确认之后
-选定一套（或 A 常规 + B 重点），把它移植进 Remotion 栈：演示里的 CSS 动画改成帧驱动（useCurrentFrame + interpolate/spring），插画改为 React SVG 组件，沿用四道门禁与时间轴体系重做第 01 集。
+## 其它（第一轮，留作对比）
+- `tpl-a-rough-sketch.html` 第一轮 A（火柴人 + 自绘火）——已弃用，仅留对比。
+- `tpl-b-shadow-stage.html` 剪影舞台（结构参考 SVG Scene Atlas：代码 MIT / 美术 CC BY 4.0，美术自绘，零依赖）。
+- `assets/`：peeps 部件（Open Peeps CC0）、om_*.svg（OpenMoji CC BY-SA 4.0）；`assets/peeps/LICENSE` 见上游镜像 LICENSE。
