@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模板B · 单文件分层剪影舞台 · 风火家人（参考 SVG Scene Atlas 结构二创）</title>
+<style>
+  :root{ --yuebai:#F2F4F0; --tianqing:#8FB2AC; --dai:#22323A; --songhua:#B9C6A5; --hui:#6C7F86; --qiuxiang:#B07A2A; --line:#C9D4CE; --card:#FAFBF8; --ink:#1F2E36; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#DDE4DF;font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;color:var(--dai)}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;overflow:hidden;background:radial-gradient(ellipse at 50% 44%, #F8F6EE 0%, var(--yuebai) 46%, #E1E9E4 92%);box-shadow:0 10px 40px rgba(34,50,58,.18)}
+  svg#art{position:absolute;inset:0;width:100%;height:100%}
+  .bar{position:absolute;left:0;right:0;height:7.5%;background:#1C2A31;z-index:4}
+  .bar.top{top:0}.bar.bottom{bottom:0}
+  .bar.top::after,.bar.bottom::before{content:"";position:absolute;left:0;right:0;height:2px;background:var(--tianqing);opacity:.55}
+  .bar.top::after{bottom:0}.bar.bottom::before{top:0}
+  #hud{position:absolute;left:3.4%;top:2.4%;z-index:6;display:flex;gap:12px;align-items:baseline;color:#E8EDF5}
+  #hud .b{font-family:"Noto Serif CJK SC",serif;font-weight:800;font-size:1.8vw;letter-spacing:.2em}
+  #hud .n{font-size:1.1vw;opacity:.7}
+  #cap{position:absolute;left:0;right:0;bottom:4.2%;display:flex;justify-content:center;z-index:6;pointer-events:none}
+  #cap span{background:rgba(31,46,54,.88);color:#F2F4F0;border-radius:6px;padding:.42em 1em;font-size:1.58vw;max-width:84%;text-align:center}
+  #prog{position:absolute;left:0;top:0;height:3px;background:var(--qiuxiang);z-index:7;width:0}
+  #ctrl{position:absolute;right:3.2%;top:1.9%;z-index:8;display:flex;gap:8px}
+  #ctrl button{font:inherit;font-size:.92vw;background:rgba(250,251,248,.14);color:#E8EDF5;border:1px solid rgba(232,237,245,.35);border-radius:999px;padding:.28em .9em;cursor:pointer}
+  #ctrl button:hover{background:rgba(250,251,248,.26)}
+  .scene{opacity:0;transition:opacity .55s ease;pointer-events:none}
+  .scene.on{opacity:1}
+  .scene g,.scene path,.scene text{transform-box:fill-box}
+  .rise{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*1s)}
+  .scene.on .rise{opacity:1;transform:none}
+  .walk{transform:translateX(var(--walk,0px));transition:transform 3.6s cubic-bezier(.25,.8,.3,1);transition-delay:calc(var(--d,0)*1s)}
+  .scene.on .walk{transform:translateX(0)}
+  .sway{animation:sway 2.8s ease-in-out infinite alternate;transform-origin:50% 100%}
+  @keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+  .glow{animation:glow 1.5s ease-in-out infinite alternate;transform-origin:50% 80%}
+  @keyframes glow{from{opacity:.32;transform:scale(.96)}to{opacity:.9;transform:scale(1.05)}}
+  .windline{stroke-dasharray:var(--len,620);stroke-dashoffset:var(--len,620);transition:stroke-dashoffset 2.4s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*1s)}
+  .scene.on .windline{stroke-dashoffset:0}
+  .lampglow{opacity:0;transition:opacity .8s ease;transition-delay:calc(var(--d,0)*1s)}
+  .scene.on .lampglow{opacity:1}
+  .fade-soft{opacity:0;transition:opacity 1s ease;transition-delay:calc(var(--d,0)*1s)}
+  .scene.on .fade-soft{opacity:1}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <svg id="art" viewBox="0 0 1600 900">
+    <defs>
+      <radialGradient id="fg" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#E7B24E" stop-opacity=".95"/>
+        <stop offset="45%" stop-color="#B07A2A" stop-opacity=".55"/>
+        <stop offset="100%" stop-color="#B07A2A" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#22323A" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#22323A" stop-opacity=".10"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="740" width="1600" height="90" fill="url(#floor)"/>
+    <g id="scenes"></g>
+  </svg>
+  <div class="bar top"></div><div class="bar bottom"></div>
+  <div id="hud"><div class="b">观象</div><div class="n">第37卦 · 风火家人 · 模板 B 剪影舞台</div></div>
+  <div id="ctrl"><button id="btnPlay">暂停</button><button id="btnReplay">重播</button></div>
+  <div id="cap"><span id="capText"></span></div>
+  <div id="prog"></div>
+</div></div>
+<script>
+/* ---------- 剪影人物与道具（自绘 SVG，无依赖） ---------- */
+const INK = "#1F2E36";
+function pup(x, y, opt = {}) {
+  const s = opt.s || 1, robe = opt.robe || "M -52 0 C -50 -112 -28 -156 -10 -168 L 10 -168 C 28 -156 50 -112 52 0 Z";
+  const bun = opt.bun ? '<circle cx="0" cy="-226" r="13"/><circle cx="17" cy="-222" r="9"/>' : (opt.topknot ? '<path d="M -10 -214 L 0 -238 L 10 -214 Z"/>' : "");
+  const arms = opt.arms || '<path d="M -22 -150 C -52 -128 -70 -96 -78 -64 L -64 -60 C -56 -92 -40 -122 -18 -140 Z"/><path d="M 22 -150 C 52 -128 70 -96 78 -64 L 64 -60 C 56 -92 40 -122 18 -140 Z"/>';
+  const beard = opt.beard ? '<path d="M -12 -176 C -10 -156 0 -146 0 -146 C 0 -146 10 -156 12 -176 Z" opacity=".9"/>' : "";
+  const headY = opt.bow ? -150 : -196, headR = 26;
+  return '<g class="pup" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="sway">' +
+    '<ellipse cx="0" cy="2" rx="64" ry="9" fill="#22323A" opacity=".16"/>' +
+    '<path d="' + robe + '" fill="' + INK + '"/>' + arms + bun +
+    '<circle cx="' + (opt.bow ? 10 : 0) + '" cy="' + headY + '" r="' + headR + '" fill="' + INK + '"/>' + beard +
+    (opt.bow ? '<path d="M -30 -120 C -8 -104 26 -104 46 -116 L 52 -100 C 28 -88 -12 -88 -36 -104 Z" fill="' + INK + '"/>' : "") +
+    (opt.staff ? '<path d="M 86 -232 L 92 -232 L 98 0 L 92 0 Z" fill="' + INK + '"/>' : "") +
+    (opt.stick ? '<path d="M -70 -150 L -128 -268 L -116 -274 L -58 -156 Z" fill="' + INK + '"/>' : "") +
+    '</g></g>';
+}
+function flame(x, y, s = 1, glow = true) {
+  return (glow ? '<ellipse class="glow" cx="' + x + '" cy="' + (y - 46 * s) + '" rx="150" ry="120" fill="url(#fg)"/>' : '') +
+    '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path class="flame" d="M 0 0 C -26 -20 -18 -52 0 -80 C 18 -52 26 -20 0 0 Z" fill="#B07A2A"/><path d="M 0 -12 C -11 -24 -7 -40 0 -52 C 7 -40 11 -24 0 -12 Z" fill="#E7B24E"/></g>';
+}
+function lamp(x, y, s = 1, delay = 0) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+    '<g class="lampglow" style="--d:' + delay + '"><ellipse cx="0" cy="-70" rx="110" ry="90" fill="url(#fg)"/></g>' +
+    '<path d="M -34 0 L 34 0 L 26 -10 L -26 -10 Z" fill="' + INK + '"/><path d="M -3 -10 L -3 -46 L 3 -46 L 3 -10 Z" fill="' + INK + '"/>' +
+    '<g class="lampglow" style="--d:' + delay + '"><path d="M 0 -46 C -14 -60 -9 -82 0 -96 C 9 -82 14 -60 0 -46 Z" fill="#B07A2A"/><path d="M 0 -52 C -6 -62 -4 -74 0 -82 C 4 -74 6 -62 0 -52 Z" fill="#E7B24E"/></g></g>';
+}
+function door(x, y) {
+  return '<g class="rise" style="--d:.1"><rect x="' + x + '" y="' + (y - 430) + '" width="26" height="430" fill="' + INK + '"/><rect x="' + (x + 250) + '" y="' + (y - 430) + '" width="26" height="430" fill="' + INK + '"/><rect x="' + (x - 14) + '" y="' + (y - 470) + '" width="304" height="24" fill="' + INK + '"/><rect x="' + (x + 26) + '" y="' + (y - 404) + '" width="220" height="404" fill="#22323A" opacity=".92"/><rect x="' + (x + 40) + '" y="' + (y - 380) + '" width="192" height="366" fill="#F2F4F0" opacity=".10"/></g>';
+}
+function house(x, y) {
+  return '<g class="rise" style="--d:.1"><path d="M ' + (x - 60) + ' ' + (y - 300) + ' L ' + (x + 230) + ' ' + (y - 470) + ' L ' + (x + 520) + ' ' + (y - 300) + ' Z" fill="' + INK + '"/><rect x="' + (x) + '" y="' + (y - 300) + '" width="460" height="300" fill="' + INK + '"/><rect x="' + (x + 40) + '" y="' + (y - 240) + '" width="90" height="86" fill="#F2F4F0" opacity=".14"/><rect x="' + (x + 190) + '" y="' + (y - 210) + '" width="96" height="210" fill="#F2F4F0" opacity=".10"/></g>';
+}
+function svgText(x, y, str, o = {}) {
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.anchor || "middle") + '" font-family="' + (o.mono ? '"Noto Sans Mono CJK SC",monospace' : '"Noto Serif CJK SC",serif') + '" font-size="' + (o.size || 44) + '" font-weight="' + (o.weight || 700) + '" fill="' + (o.fill || INK) + '" letter-spacing="' + (o.ls || ".05em") + '" class="' + (o.cls || "rise") + '" style="--d:' + (o.d || 0.2) + '">' + str + '</text>';
+}
+
+const S = [];
+/* S0 幕启 */
+S.push({ dur: 6, cap: "一个卦，从一个家说起。", html:
+  svgText(800, 400, "风火家人", { size: 132, weight: 800, ls: ".08em", d: .2 }) +
+  svgText(800, 480, "舜的家 · 一个卦的故事", { size: 40, weight: 500, fill: "#6C7F86", d: .5 }) +
+  '<g class="fade-soft" style="--d:.8">' + flame(300, 700, 1.4) + flame(1300, 700, 1.4) + '</g>' +
+  svgText(800, 560, "象 · 理 · 道　｜　不讲变卦", { size: 24, weight: 500, fill: "#6C7F86", mono: true, ls: ".16em", d: .8 })
+});
+/* S1 尧嫁二女 */
+S.push({ dur: 10, cap: "尧把两个女儿嫁进舜的家——《史记》：以二女妻舜，以观其内。", html:
+  door(240, 740) +
+  '<g class="rise" style="--d:.5">' + pup(980, 740, { topknot: true, s: 1.0 }) + '</g>' +
+  svgText(980, 790, "舜", { size: 26, fill: "#6C7F86", mono: true, d: .5 }) +
+  '<g class="walk" style="--walk:520px;--d:.9">' + pup(1330, 740, { bun: true, s: .96, robe: "M -58 0 C -56 -116 -30 -162 -10 -172 L 10 -172 C 30 -162 56 -116 58 0 Z" }) + '</g>' +
+  '<g class="walk" style="--walk:400px;--d:1.2">' + pup(1470, 740, { bun: true, s: .92, robe: "M -58 0 C -56 -116 -30 -162 -10 -172 L 10 -172 C 30 -162 56 -116 58 0 Z" }) + '</g>' +
+  svgText(1380, 790, "娥皇 · 女英", { size: 26, fill: "#6C7F86", mono: true, d: 1.3 }) +
+  svgText(800, 250, "以观其内", { size: 58, weight: 800, d: .3 })
+});
+/* S2 舜的家 */
+S.push({ dur: 10, cap: "父顽，母嚚，象傲——《尚书》说舜：克谐以孝。", html:
+  '<g class="rise" style="--d:.15">' + pup(330, 740, { beard: true, stick: true, s: 1.0 }) + '</g>' + svgText(330, 792, "父 · 顽", { size: 26, fill: "#6C7F86", mono: true, d: .15 }) +
+  '<g class="rise" style="--d:.4">' + pup(640, 740, { bun: true, arms: '<path d="M -20 -150 C -60 -120 -70 -80 -40 -70 L -28 -84 C -44 -96 -40 -122 -16 -142 Z"/><path d="M 20 -150 C 60 -120 70 -80 40 -70 L 28 -84 C 44 -96 40 -122 16 -142 Z"/>', s: .96 }) + '</g>' + svgText(640, 792, "母 · 嚚", { size: 26, fill: "#6C7F86", mono: true, d: .4 }) +
+  '<g class="rise" style="--d:.65">' + pup(920, 740, { topknot: true, s: .82, arms: '<path d="M -20 -140 C -80 -130 -130 -110 -150 -90 L -140 -76 C -112 -96 -66 -112 -16 -126 Z"/><path d="M 20 -140 C 60 -128 84 -100 90 -70 L 72 -66 C 66 -92 44 -114 14 -126 Z"/>' }) + '</g>' + svgText(920, 792, "弟 · 象", { size: 26, fill: "#6C7F86", mono: true, d: .65 }) +
+  '<g class="rise" style="--d:.9">' + pup(1230, 740, { topknot: true, s: 1.0 }) + '</g>' + svgText(1230, 792, "舜", { size: 26, fill: "#6C7F86", mono: true, d: .9 }) +
+  svgText(800, 250, "克谐以孝", { size: 58, weight: 800, d: 1.2 })
+});
+/* S3 风自火出 */
+S.push({ dur: 10, cap: "火在屋里，风才出得去；家里正了，外面才立得住。", html:
+  house(240, 740) +
+  '<g class="fade-soft" style="--d:.5">' + flame(470, 700, 1.5) + '</g>' +
+  '<path class="windline" style="--d:.7;--len:760" d="M 550 540 C 760 470, 980 580, 1240 490" fill="none" stroke="#8FB2AC" stroke-width="6" stroke-linecap="round"/>' +
+  '<path class="windline" style="--d:.95;--len:760" d="M 550 590 C 720 520, 900 640, 1150 570" fill="none" stroke="#8FB2AC" stroke-width="5" stroke-linecap="round" opacity=".75"/>' +
+  '<path class="windline" style="--d:1.2;--len:760" d="M 550 640 C 700 590, 860 700, 1090 640" fill="none" stroke="#8FB2AC" stroke-width="4" stroke-linecap="round" opacity=".55"/>' +
+  svgText(1240, 340, "风自火出", { size: 76, weight: 800, d: .9 }) +
+  svgText(1240, 400, "《象传》· 风在外，火在内", { size: 26, weight: 500, fill: "#6C7F86", d: 1.1 })
+});
+/* S4 灯火相传 */
+S.push({ dur: 10, cap: "家风，是一盏灯接一盏灯——曾仕强：父母以身作则，孩子会自动模仿。", html:
+  [300, 560, 800, 1040, 1290].map((x, i) => lamp(x, 706, 0.95, .4 + i * .55)).join("") +
+  '<g class="rise" style="--d:1.2">' + pup(430, 706, { topknot: true, s: .88 }) + '</g>' +
+  '<g class="rise" style="--d:1.5">' + pup(800, 706, { bun: true, s: .88 }) + '</g>' +
+  '<g class="rise" style="--d:1.8">' + pup(1170, 706, { s: .72 }) + '</g>' +
+  svgText(800, 250, "一盏接一盏", { size: 58, weight: 800, d: .3 })
+});
+/* S5 落款 */
+S.push({ dur: 7, cap: "言有物，行有恒。", html:
+  svgText(800, 380, "言有物，行有恒", { size: 104, weight: 800, ls: ".08em", d: .2 }) +
+  svgText(800, 470, "观象 · 一卦一故事 · 第37卦 家人", { size: 32, weight: 500, fill: "#6C7F86", d: .5 }) +
+  svgText(800, 560, "模板B：单文件分层剪影舞台（结构参考 SVG Scene Atlas：代码 MIT / 美术 CC BY 4.0）", { size: 22, weight: 500, fill: "#6C7F86", mono: true, ls: ".04em", d: .7 }) +
+  '<g class="fade-soft" style="--d:.6">' + flame(800, 720, 1.3) + '</g>'
+});
+
+const scenesEl = document.getElementById("scenes");
+S.forEach((s, i) => { const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "scene"); g.dataset.i = i; g.innerHTML = s.html; scenesEl.appendChild(g); s.el = g; });
+const TOTAL = S.reduce((a, x) => a + x.dur, 0);
+const capText = document.getElementById("capText"), prog = document.getElementById("prog"), btnPlay = document.getElementById("btnPlay"), btnReplay = document.getElementById("btnReplay");
+let t0 = performance.now(), paused = false, cur = -1;
+function show(i) {
+  S.forEach((s, k) => { s.el.classList.toggle("on", k === i); if (k === i) { s.el.classList.remove("on"); void s.el.getBBox; requestAnimationFrame(() => s.el.classList.add("on")); } });
+  capText.textContent = S[i].cap;
+}
+function tick() {
+  if (!paused) {
+    const t = ((performance.now() - t0) / 1000) % TOTAL; let acc = 0, idx = 0;
+    for (let i = 0; i < S.length; i++) { acc += S[i].dur; if (t < acc) { idx = i; break; } }
+    if (idx !== cur) { cur = idx; show(idx); }
+    prog.style.width = (t / TOTAL * 100).toFixed(2) + "%";
+  }
+  requestAnimationFrame(tick);
+}
+btnPlay.onclick = () => { paused = !paused; btnPlay.textContent = paused ? "继续" : "暂停"; };
+btnReplay.onclick = () => { cur = -1; t0 = performance.now(); S.forEach(s => s.el.classList.remove("on")); paused = false; btnPlay.textContent = "暂停"; };
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

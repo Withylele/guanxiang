@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模板A · 手绘线稿白板 · 风火家人（Rough.js + anime.js 二创）</title>
+<style>
+  :root{ --yuebai:#F2F4F0; --tianqing:#8FB2AC; --dai:#22323A; --songhua:#B9C6A5; --hui:#6C7F86; --qiuxiang:#B07A2A; --line:#C9D4CE; --card:#FAFBF8; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#DDE4DF;font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;color:var(--dai)}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--yuebai);overflow:hidden;box-shadow:0 10px 40px rgba(34,50,58,.18)}
+  svg#paper{position:absolute;inset:0;width:100%;height:100%}
+  .hud{position:absolute;left:3.4%;top:4.5%;display:flex;gap:14px;align-items:baseline}
+  .hud .b{font-family:"Noto Serif CJK SC",serif;font-weight:800;font-size:2.1vw;letter-spacing:.2em}
+  .hud .n{font-size:1.25vw;color:var(--hui)}
+  #cap{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:center;pointer-events:none}
+  #cap span{background:rgba(250,251,248,.94);border:1px solid var(--line);border-radius:6px;padding:.55em 1.1em;font-size:1.9vw;font-weight:500;max-width:82%;text-align:center}
+  #bar{position:absolute;left:0;top:0;height:3px;background:var(--qiuxiang);width:0}
+  #ctrl{position:absolute;right:3.4%;top:4%;display:flex;gap:8px}
+  #ctrl button{font:inherit;font-size:.95vw;color:var(--hui);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.3em .9em;cursor:pointer}
+  #ctrl button:hover{color:var(--dai);border-color:var(--tianqing)}
+  /* 线稿：逐笔出现 */
+  .ink path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);fill-opacity:0;transition:stroke-dashoffset .55s cubic-bezier(.2,.8,.2,1), fill-opacity .45s ease}
+  .ink.fillpath path{fill-opacity:0;transition:fill-opacity .5s ease}
+  .go .ink path{stroke-dashoffset:0;transition-delay:calc(var(--d)*1s + var(--k)*55ms), calc(var(--d)*1s + .42s)}
+  .go .ink.fillpath path{fill-opacity:1;transition-delay:calc(var(--d)*1s + .38s)}
+  .w{opacity:0;transform:translateY(14px)}
+  .go .w{opacity:1;transform:none;transition:opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d)*1s)}
+  .scene{opacity:0;pointer-events:none}
+  .scene.on{opacity:1}
+  .flick{animation:flick 1.1s ease-in-out infinite alternate;transform-origin:50% 100%}
+  @keyframes flick{from{transform:scaleY(.94) rotate(-1.2deg)}to{transform:scaleY(1.06) rotate(1.4deg)}}
+  .wind{stroke-dasharray:900;stroke-dashoffset:900;animation:wind 1.6s ease-out forwards}
+  @keyframes wind{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <svg id="paper" viewBox="0 0 1600 900" aria-label="风火家人 手绘线稿演示"></svg>
+  <div class="hud"><div class="b">观象</div><div class="n">第37卦 · 风火家人 · 模板 A 手绘线稿</div></div>
+  <div id="ctrl"><button id="btnPlay">暂停</button><button id="btnReplay">重播</button></div>
+  <div id="cap"><span id="capText"></span></div>
+  <div id="bar"></div>
+</div></div>
+<script src="./rough.js"></script>
+<script src="./anime.js"></script>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const paper = document.getElementById("paper");
+const C = { ink:"#22323A", fire:"#B07A2A", wind:"#8FB2AC", soft:"#B9C6A5", hui:"#6C7F86", card:"#FAFBF8" };
+const F1 = { stroke:C.ink, strokeWidth:3.2, roughness:1.25, bowing:1.4, fill:"none" };
+const F2 = { stroke:C.fire, strokeWidth:2.6, roughness:1.5, fill:C.fire, fillStyle:"hachure", hachureAngle:-38, hachureGap:7, fillWeight:1.8 };
+const F3 = { stroke:C.wind, strokeWidth:3, roughness:1.1, fill:"none" };
+const F4 = { stroke:C.soft, strokeWidth:2.4, roughness:1.3, fill:C.soft, fillStyle:"solid" };
+const F5 = { stroke:C.hui, strokeWidth:2, roughness:1.6, fill:"none" };
+
+function svgEl(tag, attrs){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function addText(parent, x, y, str, o={}){
+  const t = svgEl("text", { x, y, "text-anchor": o.anchor||"middle", "font-family": o.mono?'"Noto Sans Mono CJK SC",monospace':'"Noto Serif CJK SC",serif', "font-size": o.size||40, "font-weight": o.weight||700, fill: o.fill||C.ink, "letter-spacing": o.ls||".04em" });
+  t.textContent = str; parent.appendChild(t); return t;
+}
+let seq = [];
+function shape(scene, delay, kind, make){
+  const g = svgEl("g", { }); g.style.setProperty("--d", delay); g.style.setProperty("--k", seq.length%6);
+  g.setAttribute("class", "ink" + (kind==="fill" ? " fillpath" : ""));
+  scene.appendChild(g); make(g);
+  g.querySelectorAll("path").forEach(p=>{ p.style.setProperty("--k", seq.length%6); try{ p.style.setProperty("--len", p.getTotalLength().toFixed(0)); }catch(e){ p.style.setProperty("--len", 600);} });
+  seq.push(g); return g;
+}
+const RC = rough.svg(paper);
+function rc(g){ return RC; }
+function wtext(scene, delay, x, y, str, o={}){ const t=addText(scene, x, y, str, o); t.setAttribute("class","w"); t.style.setProperty("--d", delay); return t; }
+
+/* ---------- S0 题 ---------- */
+const S0 = svgEl("g",{}); S0.setAttribute("class","scene"); paper.appendChild(S0);
+{
+  const bits=[1,0,1,0,1,1];
+  for(let r=0;r<6;r++){ const li=5-r, y=180+r*72;
+    if(bits[li]===1) shape(S0, 0.05+r*0.12, "line", g=>{ g.appendChild(rc(g).line(210,y,470,y,{...F1, strokeWidth:9})); });
+    else { shape(S0, 0.05+r*0.12, "line", g=>{ g.appendChild(rc(g).line(210,y,360,y,{...F1, strokeWidth:9})); g.appendChild(rc(g).line(320+40+20,y,470,y,{...F1, strokeWidth:9})); }); }
+  }
+  wtext(S0, 0.95, 880, 420, "风火家人", {size:132, weight:800, ls:".06em"});
+  wtext(S0, 1.25, 880, 510, "从一堆火，看一个家", {size:44, weight:500, fill:C.hui, mono:false});
+  wtext(S0, 1.45, 880, 246, "第 37 卦 · 象 · 理 · 道", {size:26, weight:500, fill:C.hui, mono:true, ls:".14em"});
+  shape(S0, 1.5, "fill", g=>{ const p = rc(g).path("M1330 560 C 1298 528 1312 478 1330 442 C 1348 478 1362 528 1330 560 Z", F2); g.appendChild(p); g.appendChild(rc(g).path("M1330 596 C 1312 580 1316 560 1330 544 C 1344 560 1348 580 1330 596 Z", {...F2, strokeWidth:2})); });
+}
+
+/* ---------- S1 屋与火 ---------- */
+const S1 = svgEl("g",{}); S1.setAttribute("class","scene"); paper.appendChild(S1);
+{
+  shape(S1, 0.0, "line", g=>{ g.appendChild(rc(g).polygon([[240,330],[500,170],[760,330]], F1)); });
+  shape(S1, 0.25, "line", g=>{ g.appendChild(rc(g).rectangle(280,330,480,370,F1)); });
+  shape(S1, 0.5, "line", g=>{ g.appendChild(rc(g).rectangle(470,520,110,180,F1)); g.appendChild(rc(g).rectangle(310,420,96,90,F1)); });
+  const fire = shape(S1, 0.85, "fill", g=>{ g.appendChild(rc(g).circle(560, 610, 170, {stroke:"none", fill:C.fire, fillStyle:"hachure", hachureGap:14, hachureAngle:-30, fillWeight:1.5})); g.appendChild(rc(g).path("M560 672 C 524 636 540 582 560 544 C 580 582 596 636 560 672 Z", F2)); });
+  fire.querySelector("path").classList.add("flick");
+  [0,1].forEach(i=>{
+    const d = "M406 " + (452+i*36) + " C 660 " + (400+i*50) + ", 900 " + (520-i*20) + ", 1280 " + (430+i*60);
+    const w = shape(S1, 1.5+i*0.18, "line", g=>{ const p = rc(g).path(d, {...F3, strokeWidth:4}); g.appendChild(p); });
+  });
+  wtext(S1, 1.3, 1130, 676, "风自火出", {size:72, weight:800});
+  wtext(S1, 1.55, 1130, 730, "《象传》· 火在屋里，风才从檐下出去", {size:26, weight:500, fill:C.hui, mono:false});
+}
+
+/* ---------- S2 内与外 ---------- */
+const S2 = svgEl("g",{}); S2.setAttribute("class","scene"); paper.appendChild(S2);
+{
+  shape(S2, 0.0, "line", g=>{ g.appendChild(rc(g).circle(480, 450, 300, {...F1})); });
+  shape(S2, 0.1, "fill", g=>{ g.appendChild(rc(g).path("M480 540 C 440 500 452 450 480 410 C 508 450 520 500 480 540 Z", F2)); });
+  wtext(S2, 0.35, 480, 250, "内 · 离 · 火", {size:40, weight:700});
+  shape(S2, 0.5, "line", g=>{ g.appendChild(rc(g).circle(1120, 450, 300, {...F1})); });
+  [0,1,2].forEach(i=>shape(S2, 0.62+i*0.1, "line", g=>{ g.appendChild(rc(g).path("M1000 " + (420+i*34) + " C 1060 " + (380+i*30) + ", 1180 " + (470+i*20) + ", 1250 " + (410+i*36), {...F3, strokeWidth:4})); }));
+  wtext(S2, 0.85, 1120, 250, "外 · 巽 · 风", {size:40, weight:700});
+  shape(S2, 1.0, "line", g=>{ g.appendChild(rc(g).path("M660 450 C 720 420, 760 470, 830 450", {...F3, strokeWidth:5})); g.appendChild(rc(g).polygon([[830,436],[862,450],[830,464]], {...F3, fill:C.wind, fillStyle:"solid", stroke:"none"})); });
+  wtext(S2, 1.2, 800, 690, "由内而外：先把里面理顺，外面才立得住", {size:34, weight:600, fill:C.ink, mono:false});
+}
+
+/* ---------- S3 各守其分 ---------- */
+const S3 = svgEl("g",{}); S3.setAttribute("class","scene"); paper.appendChild(S3);
+function person(scene, d, x, y, s, label, opts={}){
+  shape(scene, d, "line", g=>{
+    g.appendChild(rc(g).circle(x, y-190*s, 44*s, {...F1}));
+    g.appendChild(rc(g).line(x, y-146*s, x, y-24*s, {...F1}));
+    g.appendChild(rc(g).line(x-70*s, y-110*s, x+70*s, y-110*s, {...F1}));
+    g.appendChild(rc(g).line(x, y-24*s, x-56*s, y, {...F1}));
+    g.appendChild(rc(g).line(x, y-24*s, x+56*s, y, {...F1}));
+  });
+  wtext(scene, d+0.12, x, y+52, label, {size:30, weight:600, fill:C.hui, mono:true});
+}
+person(S3, 0.0, 430, 640, 1.0, "父");
+person(S3, 0.18, 800, 640, 1.0, "母");
+person(S3, 0.36, 1130, 640, 0.78, "子");
+shape(S3, 0.62, "fill", g=>{ g.appendChild(rc(g).ellipse(800, 596, 110, 36, {...F5})); g.appendChild(rc(g).path("M800 560 C 778 538 786 506 800 484 C 814 506 822 538 800 560 Z", F2)); });
+wtext(S3, 0.9, 800, 200, "各守其分，各尽其责", {size:60, weight:800});
+wtext(S3, 1.1, 800, 262, "卦辞只三个字：利女贞", {size:30, weight:500, fill:C.hui, mono:false});
+
+/* ---------- S4 言有物 行有恒 ---------- */
+const S4 = svgEl("g",{}); S4.setAttribute("class","scene"); paper.appendChild(S4);
+{
+  shape(S4, 0.0, "line", g=>{ g.appendChild(rc(g).ellipse(430, 430, 360, 220, {...F1})); g.appendChild(rc(g).polygon([[360,540],[300,620],[430,540]], F1)); });
+  shape(S4, 0.25, "fill", g=>{ g.appendChild(rc(g).rectangle(380,392,100,88,{...F1, fill:C.fire, fillStyle:"hachure", hachureGap:8, hachureAngle:-40, fillWeight:1.5})); });
+  wtext(S4, 0.45, 430, 720, "言有物", {size:46, weight:700});
+  shape(S4, 0.55, "line", g=>{ g.appendChild(rc(g).path("M900 560 C 1000 520, 1100 560, 1200 520 C 1300 480, 1380 520, 1440 480", {...F5, strokeWidth:2.4, lineDash:[10,12]})); });
+  [[960,560],[1090,536],[1220,506],[1350,474]].forEach((p,i)=>shape(S4, 0.68+i*0.14, "fill", g=>{ g.appendChild(rc(g).ellipse(p[0], p[1], 40, 20, {...F4, fillStyle:"solid"})); }));
+  wtext(S4, 1.15, 1170, 720, "行有恒", {size:46, weight:700});
+  wtext(S4, 1.3, 800, 210, "君子以言有物，而行有恒。", {size:48, weight:700});
+}
+
+/* ---------- S5 收束 ---------- */
+const S5 = svgEl("g",{}); S5.setAttribute("class","scene"); paper.appendChild(S5);
+{
+  shape(S5, 0.0, "line", g=>{ g.appendChild(rc(g).line(740, 560, 860, 560, {...F1, strokeWidth:5})); g.appendChild(rc(g).line(800, 560, 800, 640, {...F1, strokeWidth:5})); g.appendChild(rc(g).line(720, 640, 880, 640, {...F1, strokeWidth:5})); });
+  const lamp = shape(S5, 0.25, "fill", g=>{ g.appendChild(rc(g).path("M800 556 C 772 520 782 478 800 446 C 818 478 828 520 800 556 Z", F2)); });
+  lamp.querySelector("path").classList.add("flick");
+  [0,1,2,3,4,5].forEach(i=>{ const a=-Math.PI/2 + (i-2.5)*0.28; shape(S5, 0.5+i*0.05, "line", g=>{ g.appendChild(rc(g).line(800+Math.cos(a)*70, 500+Math.sin(a)*70, 800+Math.cos(a)*120, 500+Math.sin(a)*120, {...F2, strokeWidth:2.6, fill:"none"})); }); });
+  wtext(S5, 0.85, 800, 300, "家风", {size:96, weight:800});
+  wtext(S5, 1.05, 800, 366, "不是讲出来的，是烧出来、传下去的", {size:32, weight:500, fill:C.hui, mono:false});
+  wtext(S5, 1.3, 800, 706, "观象 · 一卦一故事 · 第37卦 家人 · 模板A：Rough.js + anime.js（MIT）", {size:22, weight:500, fill:C.hui, mono:true, ls:".06em"});
+}
+
+const SCENES = [
+  { el:S0, dur:7, cap:"先别急着读字——看这一卦：上面是风，下面是火。" },
+  { el:S1, dur:9, cap:"火在屋里烧，风才从屋檐下出去。《象传》四个字：风自火出。" },
+  { el:S2, dur:8, cap:"内里是火，外面才是风；先把里面理顺，外面才立得住。" },
+  { el:S3, dur:9, cap:"各守其分，各尽其责。《彖传》：正家而天下定矣。" },
+  { el:S4, dur:8, cap:"《象传》：君子以言有物，而行有恒。" },
+  { el:S5, dur:8, cap:"家风不是讲出来的，是烧出来、传下去的。" }
+];
+const TOTAL = SCENES.reduce((s,x)=>s+x.dur,0);
+const capText = document.getElementById("capText"), bar = document.getElementById("bar");
+let t0 = performance.now(), paused = false, pauseAt = 0;
+const btnPlay = document.getElementById("btnPlay"), btnReplay = document.getElementById("btnReplay");
+
+function setScene(i){
+  SCENES.forEach((s,k)=>{ s.el.classList.toggle("on", k===i); if(k===i){ s.el.classList.remove("go"); void s.el.offsetWidth; s.el.classList.add("go"); } });
+  capText.textContent = SCENES[i].cap;
+  anime({ targets: capText, opacity:[0,1], translateY:[8,0], duration:420, easing:"easeOutQuad" });
+  anime({ targets: ".hud .b", scale:[1,1.03,1], duration:700, easing:"easeInOutQuad" });
+}
+function frame(){
+  if(!paused){
+    const t = ((performance.now() - t0)/1000) % TOTAL;
+    let acc = 0, cur = 0;
+    for(let i=0;i<SCENES.length;i++){ acc += SCENES[i].dur; if(t < acc){ cur = i; break; } }
+    if(cur !== window.__cur){ window.__cur = cur; setScene(cur); }
+    bar.style.width = (t/TOTAL*100).toFixed(2) + "%";
+  }
+  requestAnimationFrame(frame);
+}
+btnPlay.onclick = ()=>{ paused = !paused; btnPlay.textContent = paused ? "继续" : "暂停"; };
+btnReplay.onclick = ()=>{ window.__cur = -1; t0 = performance.now(); SCENES.forEach(s=>s.el.classList.remove("go","on")); paused=false; btnPlay.textContent="暂停"; };
+window.__cur = -1; requestAnimationFrame(frame);
+</script>
+</body>
+</html>
